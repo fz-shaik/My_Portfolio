@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { useTheme } from "@/context/ThemeContext";
 
 const techStack = [
   { name: "HTML5", icon: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
@@ -8,14 +9,14 @@ const techStack = [
   { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript/F7DF1E", color: "#F7DF1E" },
   { name: "SpringBoot", icon: "https://cdn.simpleicons.org/springboot/6DB33F", color: "#6DB33F" },
   { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB", color: "#61DAFB" },
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF", color: "#FFFFFF" },
+  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF", color: "#FFFFFF", invertInLight: true },
   { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/339933", color: "#339933" },
   { name: "Tailwind", icon: "https://cdn.simpleicons.org/tailwindcss/06B6D4", color: "#06B6D4" },
   { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", color: "#ED8B00" },
   { name: "Firebase", icon: "https://cdn.simpleicons.org/firebase/FFCA28", color: "#FFCA28" },
   { name: "Git", icon: "https://cdn.simpleicons.org/git/F05032", color: "#F05032" },
-  { name: "GitHub", icon: "https://cdn.simpleicons.org/github/FFFFFF", color: "#FFFFFF" },
-  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/FFFFFF", color: "#FFFFFF" },
+  { name: "GitHub", icon: "https://cdn.simpleicons.org/github/FFFFFF", color: "#FFFFFF", invertInLight: true },
+  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/FFFFFF", color: "#FFFFFF", invertInLight: true },
   { name: "MySQL", icon: "https://cdn.simpleicons.org/mysql/4479A1", color: "#4479A1" },
   { name: "Flutter", icon: "https://cdn.simpleicons.org/flutter/02569B", color: "#02569B" },
 ];
@@ -123,15 +124,17 @@ const Spinner = () => (
   </svg>
 );
 
-function ProjectCard({ item }: { item: typeof projects[0] }) {
+function ProjectCard({ item, isLight }: { item: typeof projects[0]; isLight: boolean }) {
   return (
     <div
-      className="group relative rounded-2xl border border-white/15 overflow-hidden bg-white/[0.06] 
-      hover:border-white/25 transition-all duration-500 
-      hover:-translate-y-2 hover:shadow-2xl hover:shadow-white/10 backdrop-blur-md"
+      className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${
+        isLight
+          ? "border-zinc-200 bg-white hover:border-zinc-300 shadow-md shadow-zinc-200/70 hover:shadow-xl"
+          : "border-white/15 bg-white/[0.06] hover:border-white/25 hover:shadow-2xl hover:shadow-white/10"
+      }`}
       style={{ backdropFilter: "blur(20px)" }}
     >
-      <div className="relative h-48 overflow-hidden bg-white/5">
+      <div className={`relative h-48 overflow-hidden ${isLight ? "bg-zinc-100" : "bg-white/5"}`}>
         <img
           src={item.thumbnail}
           alt={item.tech}
@@ -141,17 +144,22 @@ function ProjectCard({ item }: { item: typeof projects[0] }) {
         <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-300" />
       </div>
       <div className="p-5 flex items-center justify-between gap-2 overflow-hidden">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-mono whitespace-nowrap truncate">
+        <span
+          className={`text-[10px] uppercase tracking-[0.2em] font-mono whitespace-nowrap truncate ${
+            isLight ? "text-zinc-600" : "text-white/40"
+          }`}
+        >
           {item.tech}
         </span>
         <a
           href={item.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full 
-          bg-white/5 border border-white/15 text-white/60 
-          hover:bg-white/10 hover:text-white hover:border-white/30 
-          transition-all duration-200 active:scale-95"
+          className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${
+            isLight
+              ? "bg-zinc-100 border-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
+              : "bg-white/5 border-white/15 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/30"
+          }`}
         >
           <GithubIcon />
         </a>
@@ -160,7 +168,7 @@ function ProjectCard({ item }: { item: typeof projects[0] }) {
   );
 }
 
-function CertCard({ item }: { item: typeof certificates[0] }) {
+function CertCard({ item, isLight }: { item: typeof certificates[0]; isLight: boolean }) {
   const [downloading, setDownloading] = useState(false);
 
   const handleOpen = () => {
@@ -171,12 +179,14 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
 
   return (
     <div
-      className="group relative rounded-2xl border border-white/15 overflow-hidden bg-white/[0.06]
-      hover:border-white/25 transition-all duration-500
-      hover:-translate-y-2 hover:shadow-2xl hover:shadow-white/10 backdrop-blur-md"
+      className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${
+        isLight
+          ? "border-zinc-200 bg-white hover:border-zinc-300 shadow-md shadow-zinc-200/70 hover:shadow-xl"
+          : "border-white/15 bg-white/[0.06] hover:border-white/25 hover:shadow-2xl hover:shadow-white/10"
+      }`}
       style={{ backdropFilter: "blur(20px)" }}
     >
-      <div className="relative h-48 overflow-hidden bg-white/5">
+      <div className={`relative h-48 overflow-hidden ${isLight ? "bg-zinc-100" : "bg-white/5"}`}>
         <img
           src={item.thumbnail}
           alt={item.title}
@@ -188,15 +198,20 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
         </div>
       </div>
       <div className="px-5 py-4 flex items-center justify-between">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-white/40 font-mono">
+        <span
+          className={`text-[10px] uppercase tracking-[0.25em] font-mono ${
+            isLight ? "text-zinc-600" : "text-white/40"
+          }`}
+        >
           {item.tech}
         </span>
         <button
           onClick={handleOpen}
-          className="flex items-center justify-center w-8 h-8 rounded-full 
-          bg-white/5 border border-white/15 text-white/60 
-          hover:bg-white/10 hover:text-white hover:border-white/30 
-          transition-all duration-200 active:scale-95"
+          className={`flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${
+            isLight
+              ? "bg-zinc-100 border-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
+              : "bg-white/5 border-white/15 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/30"
+          }`}
         >
           {downloading ? <Spinner /> : <ExternalLinkIcon />}
         </button>
@@ -206,7 +221,7 @@ function CertCard({ item }: { item: typeof certificates[0] }) {
 }
 
 // ─── 3D Dome Sphere Tech Stack ────────────────────────────────────────────────
-function TechGrid() {
+function TechGrid({ isLight }: { isLight: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const rotX = useRef(0.3);
@@ -349,11 +364,25 @@ function TechGrid() {
     <div className="space-y-4">
       {/* Decorative header */}
       <div className="flex items-center justify-center gap-4">
-        <div className="h-px w-14 bg-gradient-to-r from-transparent to-white/60" />
-        <span className="text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap text-white font-bold drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]">
+        <div
+          className={`h-px w-14 bg-gradient-to-r from-transparent ${
+            isLight ? "to-zinc-400" : "to-white/60"
+          }`}
+        />
+        <span
+          className={`text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap font-bold ${
+            isLight
+              ? "text-zinc-900"
+              : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
+          }`}
+        >
           STACK TECHNOLOGY
         </span>
-        <div className="h-px w-14 bg-gradient-to-l from-transparent to-white/60" />
+        <div
+          className={`h-px w-14 bg-gradient-to-l from-transparent ${
+            isLight ? "to-zinc-400" : "to-white/60"
+          }`}
+        />
       </div>
 
       {/* Dome sphere */}
@@ -370,8 +399,9 @@ function TechGrid() {
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(255,255,255,0.03) 0%, transparent 70%)",
+            background: isLight
+              ? "radial-gradient(ellipse at center, rgba(0,0,0,0.04) 0%, transparent 70%)"
+              : "radial-gradient(ellipse at center, rgba(255,255,255,0.03) 0%, transparent 70%)",
           }}
         />
 
@@ -390,29 +420,44 @@ function TechGrid() {
               <div
                 className="w-full h-full rounded-[18px] flex flex-col items-center justify-center gap-[5px] transition-[border-color] duration-200 hover:scale-110"
                 style={{
-                  border: "1px solid rgba(255,255,255,0.12)",
-                  background: "rgba(0,0,0,0.6)",
+                  border: isLight
+                    ? "1px solid rgba(0,0,0,0.12)"
+                    : "1px solid rgba(255,255,255,0.12)",
+                  background: isLight
+                    ? "rgba(255,255,255,0.88)"
+                    : "rgba(0,0,0,0.6)",
                   backdropFilter: "blur(12px)",
-                  boxShadow: `0 0 20px -8px ${tech.color}55`,
+                  boxShadow: isLight
+                    ? `0 8px 20px -8px rgba(0,0,0,0.18)`
+                    : `0 0 20px -8px ${tech.color}55`,
                   transition: "transform 0.2s, border-color 0.2s",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.4)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = isLight
+                    ? "rgba(0,0,0,0.35)"
+                    : "rgba(255,255,255,0.4)";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.12)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = isLight
+                    ? "rgba(0,0,0,0.12)"
+                    : "rgba(255,255,255,0.12)";
                 }}
               >
                 <img
                   src={tech.icon}
                   alt={tech.name}
                   loading="lazy"
-                  style={{ width: 30, height: 30, objectFit: "contain" }}
+                  style={{
+                    width: 30,
+                    height: 30,
+                    objectFit: "contain",
+                    filter: isLight && tech.invertInLight ? "invert(1)" : "none",
+                  }}
                 />
                 <span
                   style={{
                     fontSize: 9,
-                    color: "rgba(255,255,255,0.5)",
+                    color: isLight ? "rgba(24,24,27,0.75)" : "rgba(255,255,255,0.5)",
                     fontFamily: "monospace",
                     textTransform: "uppercase",
                     letterSpacing: "0.1em",
@@ -430,14 +475,18 @@ function TechGrid() {
         {/* Fade edge overlay */}
         <div
           className="absolute inset-0 pointer-events-none rounded-full"
-          style={{ boxShadow: "inset 0 0 80px 40px rgba(0,0,0,0.7)" }}
+          style={{
+            boxShadow: isLight
+              ? "inset 0 0 70px 30px rgba(255,255,255,0.85)"
+              : "inset 0 0 80px 40px rgba(0,0,0,0.7)",
+          }}
         />
       </div>
     </div>
   );
 }
 // ─── Skills & Knowledge Section ──────────────────────────────────────────────
-function SkillsAndKnowledgeSection() {
+function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
   const skillCategories = [
     {
       index: "01",
@@ -475,11 +524,25 @@ function SkillsAndKnowledgeSection() {
     <div className="w-full relative">
       {/* Section eyebrow label */}
       <div className="flex items-center justify-start gap-4 mb-8">
-        <div className="h-px w-14 bg-gradient-to-r from-transparent to-white/60" />
-        <span className="text-[18px] font-mono uppercase tracking-[0.5em] text-white font-bold whitespace-nowrap drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]">
+        <div
+          className={`h-px w-14 bg-gradient-to-r from-transparent ${
+            isLight ? "to-zinc-400" : "to-white/60"
+          }`}
+        />
+        <span
+          className={`text-[18px] font-mono uppercase tracking-[0.5em] font-bold whitespace-nowrap ${
+            isLight
+              ? "text-zinc-900"
+              : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
+          }`}
+        >
           Skills &amp; Knowledge
         </span>
-        <div className="h-px w-14 bg-gradient-to-l from-transparent to-white/60" />
+        <div
+          className={`h-px w-14 bg-gradient-to-l from-transparent ${
+            isLight ? "to-zinc-400" : "to-white/60"
+          }`}
+        />
       </div>
 
       {/* 3-column grid */}
@@ -497,16 +560,27 @@ function SkillsAndKnowledgeSection() {
           >
             {/* Category header */}
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-white/60" style={{ transform: "scale(0.85)", transformOrigin: "left center" }}>
+              <span
+                className={isLight ? "text-zinc-500" : "text-white/60"}
+                style={{ transform: "scale(0.85)", transformOrigin: "left center" }}
+              >
                 {cat.icon}
               </span>
-              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-white/85 font-bold">
+              <span
+                className={`text-[11px] font-mono uppercase tracking-[0.28em] font-bold ${
+                  isLight ? "text-zinc-900" : "text-white/85"
+                }`}
+              >
                 {cat.title}
               </span>
             </div>
 
             {/* Thin separator */}
-            <div className="w-full h-px bg-white/15 mb-5" />
+            <div
+              className={`w-full h-px mb-5 ${
+                isLight ? "bg-zinc-200" : "bg-white/15"
+              }`}
+            />
 
             {/* Skill list */}
             <ul className="flex flex-col gap-[10px]">
@@ -517,9 +591,19 @@ function SkillsAndKnowledgeSection() {
                 >
                   {/* Dot indicator */}
                   <span
-                    className="flex-shrink-0 w-[3px] h-[3px] rounded-full bg-white/40 group-hover/skill:bg-white transition-all duration-300 group-hover/skill:scale-125"
+                    className={`flex-shrink-0 w-[3px] h-[3px] rounded-full transition-all duration-300 group-hover/skill:scale-125 ${
+                      isLight
+                        ? "bg-zinc-400 group-hover/skill:bg-zinc-900"
+                        : "bg-white/40 group-hover/skill:bg-white"
+                    }`}
                   />
-                  <span className="text-sm text-white/80 font-normal tracking-wide group-hover/skill:text-white transition-colors duration-300">
+                  <span
+                    className={`text-sm font-normal tracking-wide transition-colors duration-300 ${
+                      isLight
+                        ? "text-zinc-700 group-hover/skill:text-zinc-950"
+                        : "text-white/80 group-hover/skill:text-white"
+                    }`}
+                  >
                     {skill}
                   </span>
                 </li>
@@ -543,6 +627,7 @@ const tabs: { id: TabId; label: string }[] = [
 ];
 
 export default function ShowcaseSection() {
+  const { isLight } = useTheme();
   const [active, setActive] = useState<TabId>("projects");
   const [animKey, setAnimKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -581,19 +666,23 @@ export default function ShowcaseSection() {
       : "calc(75% - 4px)";
 
   return (
-    <section className="relative w-full min-h-[85vh] md:min-h-screen bg-black overflow-hidden text-white px-4 sm:px-8 md:px-16 lg:px-24 py-0 md:py-12 -mt-16 sm:mt-0 md:mt-12">
+    <section
+      className={`relative w-full min-h-[85vh] md:min-h-screen overflow-hidden px-4 sm:px-8 md:px-16 lg:px-24 py-0 md:py-12 -mt-16 sm:mt-0 md:mt-12 transition-colors duration-500 ${
+        isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+      }`}
+    >
       <div className="relative z-10 flex flex-col items-center max-w-6xl mx-auto">
         {/* Skills & Tech Stack Section (Skills & Knowledge + STACK TECHNOLOGY) */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 md:mb-24">
           {/* Left Side: Skills & Knowledge */}
           <div className="lg:col-span-8 w-full lg:-ml-6">
-            <SkillsAndKnowledgeSection />
+            <SkillsAndKnowledgeSection isLight={isLight} />
           </div>
 
           {/* Right Side: Tech Stack 3D Globe */}
           <div className="lg:col-span-4 w-full flex justify-center lg:justify-end">
             <div className="relative scale-90 sm:scale-95 md:scale-100 origin-center lg:origin-right">
-              <TechGrid />
+              <TechGrid isLight={isLight} />
             </div>
           </div>
         </div>
@@ -602,25 +691,47 @@ export default function ShowcaseSection() {
         {/* Label */}
         <div className="relative flex items-center justify-center gap-4 mb-5 opacity-0 animate-[fadeSlideDown_0.8s_ease_forwards]">
           <div className="relative overflow-hidden">
-            <div className="w-10 h-px bg-white/20" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent animate-[lineMove_2s_linear_infinite]" />
+            <div className={`w-10 h-px ${isLight ? "bg-zinc-300" : "bg-white/20"}`} />
+            <div
+              className={`absolute inset-0 bg-gradient-to-r from-transparent to-transparent animate-[lineMove_2s_linear_infinite] ${
+                isLight ? "via-zinc-700" : "via-white/80"
+              }`}
+            />
           </div>
-          <span className="text-[10px] uppercase tracking-[0.45em] text-white/35 font-mono">
+          <span
+            className={`text-[10px] uppercase tracking-[0.45em] font-mono ${
+              isLight ? "text-zinc-500" : "text-white/35"
+            }`}
+          >
             Showcase
           </span>
           <div className="relative overflow-hidden">
-            <div className="w-10 h-px bg-white/20" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent animate-[lineMove_2s_linear_infinite]" />
+            <div className={`w-10 h-px ${isLight ? "bg-zinc-300" : "bg-white/20"}`} />
+            <div
+              className={`absolute inset-0 bg-gradient-to-r from-transparent to-transparent animate-[lineMove_2s_linear_infinite] ${
+                isLight ? "via-zinc-700" : "via-white/80"
+              }`}
+            />
           </div>
         </div>
 
         {/* Heading */}
         <div className="relative overflow-hidden mb-12">
           <h1
-            className="text-center font-black tracking-tight leading-none drop-shadow-[0_0_25px_rgba(255,255,255,0.15)] text-white opacity-0 whitespace-nowrap animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards]"
+            className={`text-center font-black tracking-tight leading-none opacity-0 whitespace-nowrap animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards] ${
+              isLight
+                ? "text-zinc-900 drop-shadow-[0_0_20px_rgba(0,0,0,0.08)]"
+                : "text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]"
+            }`}
             style={{ fontSize: "clamp(32px,6vw,80px)" }}
           >
-            <span className="inline-block bg-gradient-to-b from-white via-white to-white/45 bg-clip-text text-transparent">
+            <span
+              className={`inline-block bg-gradient-to-b bg-clip-text text-transparent ${
+                isLight
+                  ? "from-zinc-950 via-zinc-800 to-zinc-500"
+                  : "from-white via-white to-white/45"
+              }`}
+            >
               Certification Showcase
             </span>
           </h1>
@@ -628,11 +739,19 @@ export default function ShowcaseSection() {
 
         {/* Tab Switcher */}
         <div
-          className="relative flex items-center p-1.5 rounded-full border border-white/20 bg-white/[0.08] mb-14 w-full max-w-md opacity-0 animate-[fadeSlideUp_0.6s_ease_0.3s_forwards] shadow-2xl shadow-black/40"
+          className={`relative flex items-center p-1.5 rounded-full border mb-14 w-full max-w-md opacity-0 animate-[fadeSlideUp_0.6s_ease_0.3s_forwards] ${
+            isLight
+              ? "border-zinc-300 bg-zinc-100 shadow-lg shadow-zinc-200/70"
+              : "border-white/20 bg-white/[0.08] shadow-2xl shadow-black/40"
+          }`}
           style={{ backdropFilter: "blur(30px)" }}
         >
           <div
-            className="absolute top-1.5 bottom-1.5 rounded-full bg-white/20 border border-white/40 transition-[left] duration-300 ease-out shadow-xl shadow-white/10"
+            className={`absolute top-1.5 bottom-1.5 rounded-full border transition-[left] duration-300 ease-out ${
+              isLight
+                ? "bg-white border-zinc-300 shadow-md shadow-zinc-300/60"
+                : "bg-white/20 border-white/40 shadow-xl shadow-white/10"
+            }`}
             style={{
               width: "calc(25% - 4px)",
               left: activePillLeft,
@@ -643,13 +762,17 @@ export default function ShowcaseSection() {
             <button
               key={tab.id}
               onClick={() => switchTab(tab.id)}
-              className="relative z-10 flex-1 h-12 rounded-full text-xs font-medium tracking-wide transition-colors duration-200"
+              className="relative z-10 flex-1 h-12 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 cursor-pointer"
             >
               <span
                 className={
                   active === tab.id
-                    ? "text-white font-semibold"
-                    : "text-white/35 hover:text-white/60"
+                    ? isLight
+                      ? "text-zinc-950 font-semibold"
+                      : "text-white font-semibold"
+                    : isLight
+                      ? "text-zinc-500 hover:text-zinc-800"
+                      : "text-white/35 hover:text-white/60"
                 }
               >
                 {tab.label}
@@ -673,7 +796,7 @@ export default function ShowcaseSection() {
                   className="opacity-0"
                   style={{ animation: `fadeSlideUp 0.5s ease ${i * 0.08}s forwards` }}
                 >
-                  <ProjectCard item={item} />
+                  <ProjectCard item={item} isLight={isLight} />
                 </div>
               ))}
             </div>
@@ -687,7 +810,7 @@ export default function ShowcaseSection() {
                   className="opacity-0"
                   style={{ animation: `fadeSlideUp 0.5s ease ${i * 0.08}s forwards` }}
                 >
-                  <CertCard item={item} />
+                  <CertCard item={item} isLight={isLight} />
                 </div>
               ))}
             </div>
@@ -701,7 +824,7 @@ export default function ShowcaseSection() {
                   className="opacity-0"
                   style={{ animation: `fadeSlideUp 0.5s ease ${i * 0.08}s forwards` }}
                 >
-                  <CertCard item={item} />
+                  <CertCard item={item} isLight={isLight} />
                 </div>
               ))}
             </div>
@@ -715,7 +838,7 @@ export default function ShowcaseSection() {
                   className="opacity-0"
                   style={{ animation: `fadeSlideUp 0.5s ease ${i * 0.08}s forwards` }}
                 >
-                  <CertCard item={item} />
+                  <CertCard item={item} isLight={isLight} />
                 </div>
               ))}
             </div>
@@ -727,61 +850,125 @@ export default function ShowcaseSection() {
         <div className="w-full mt-16 md:mt-24">
           {/* Section label */}
           <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="h-px w-14 bg-gradient-to-r from-transparent to-white/60" />
-            <span className="text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap text-white font-bold drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]">
+            <div
+              className={`h-px w-14 bg-gradient-to-r from-transparent ${
+                isLight ? "to-zinc-400" : "to-white/60"
+              }`}
+            />
+            <span
+              className={`text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap font-bold ${
+                isLight
+                  ? "text-zinc-900"
+                  : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
+              }`}
+            >
               Tools Used
             </span>
-            <div className="h-px w-14 bg-gradient-to-l from-transparent to-white/60" />
+            <div
+              className={`h-px w-14 bg-gradient-to-l from-transparent ${
+                isLight ? "to-zinc-400" : "to-white/60"
+              }`}
+            />
           </div>
 
           {/* Marquee container */}
           <div className="relative w-full overflow-hidden py-4">
             {/* Fade edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-black to-transparent pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-black to-transparent pointer-events-none" />
+            <div
+              className={`absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r to-transparent pointer-events-none ${
+                isLight ? "from-white" : "from-black"
+              }`}
+            />
+            <div
+              className={`absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l to-transparent pointer-events-none ${
+                isLight ? "from-white" : "from-black"
+              }`}
+            />
 
             {/* Scrolling track */}
             <div className="flex items-center gap-12 animate-[toolsMarquee_16s_linear_infinite] whitespace-nowrap w-max">
               {[...Array(4)].map((_, setIdx) => (
                 <div key={setIdx} className="flex items-center gap-12">
                   {/* IntelliJ */}
-                  <div className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] transition-all duration-300 cursor-default">
+                  <div
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
+                      isLight
+                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                    }`}
+                  >
                     <img
                       src="https://cdn.simpleicons.org/intellijidea/000000/FFFFFF"
                       alt="Intellij"
                       className="w-6 h-6 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70 group-hover:text-white transition-colors duration-300">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
+                        isLight
+                          ? "text-zinc-700 group-hover:text-zinc-950"
+                          : "text-white/70 group-hover:text-white"
+                      }`}
+                    >
                       Intellij
                     </span>
                   </div>
 
                   {/* VS Code */}
-                  <div className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] transition-all duration-300 cursor-default">
+                  <div
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
+                      isLight
+                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                    }`}
+                  >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
                       alt="VS Code"
                       className="w-6 h-6 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70 group-hover:text-white transition-colors duration-300">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
+                        isLight
+                          ? "text-zinc-700 group-hover:text-zinc-950"
+                          : "text-white/70 group-hover:text-white"
+                      }`}
+                    >
                       VS Code
                     </span>
                   </div>
 
                   {/* Eclipse 3D */}
-                  <div className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] transition-all duration-300 cursor-default">
+                  <div
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
+                      isLight
+                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                    }`}
+                  >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg"
                       alt="Eclipse 3D"
                       className="w-6 h-6 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70 group-hover:text-white transition-colors duration-300">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
+                        isLight
+                          ? "text-zinc-700 group-hover:text-zinc-950"
+                          : "text-white/70 group-hover:text-white"
+                      }`}
+                    >
                       Eclipse 3D
                     </span>
                   </div>
 
                   {/* Antigravity — rainbow A arch */}
-                  <div className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] transition-all duration-300 cursor-default">
+                  <div
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
+                      isLight
+                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                    }`}
+                  >
                     <svg
                       className="w-6 h-6 group-hover:scale-110 transition-transform duration-300"
                       viewBox="0 0 100 100"
@@ -813,13 +1000,25 @@ export default function ShowcaseSection() {
                         fill="none"
                       />
                     </svg>
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70 group-hover:text-white transition-colors duration-300">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
+                        isLight
+                          ? "text-zinc-700 group-hover:text-zinc-950"
+                          : "text-white/70 group-hover:text-white"
+                      }`}
+                    >
                       Antigravity
                     </span>
                   </div>
 
                   {/* Qoder — official lobe-icons SVG */}
-                  <div className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] transition-all duration-300 cursor-default">
+                  <div
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
+                      isLight
+                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                    }`}
+                  >
                     <svg
                       className="w-6 h-6 group-hover:scale-110 transition-transform duration-300"
                       viewBox="0 0 100 100"
@@ -838,7 +1037,13 @@ export default function ShowcaseSection() {
                         fill="#22C55E"
                       />
                     </svg>
-                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70 group-hover:text-white transition-colors duration-300">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
+                        isLight
+                          ? "text-zinc-700 group-hover:text-zinc-950"
+                          : "text-white/70 group-hover:text-white"
+                      }`}
+                    >
                       Qoder
                     </span>
                   </div>

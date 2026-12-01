@@ -2,8 +2,10 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Download, Dumbbell, Camera } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useTheme } from "@/context/ThemeContext";
 
 export default function About() {
+  const { isLight } = useTheme();
   const navigate = useNavigate();
   const text = "About Myself";
 
@@ -246,11 +248,23 @@ export default function About() {
 
 
   return (
-    <div className="relative min-h-screen bg-black overflow-hidden text-white px-4 sm:px-6 py-10">
+    <div
+      className={`relative min-h-screen overflow-hidden px-4 sm:px-6 py-10 transition-colors duration-500 ${
+        isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+      }`}
+    >
       {/* ANIMATED BACKGROUND EFFECTS */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-white/5 rounded-full blur-3xl opacity-20" />
-        <div className="absolute bottom-20 right-10 w-72 h-72 bg-white/5 rounded-full blur-3xl opacity-20" />
+        <div
+          className={`absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl opacity-20 ${
+            isLight ? "bg-zinc-300/40" : "bg-white/5"
+          }`}
+        />
+        <div
+          className={`absolute bottom-20 right-10 w-72 h-72 rounded-full blur-3xl opacity-20 ${
+            isLight ? "bg-zinc-300/40" : "bg-white/5"
+          }`}
+        />
       </div>
 
       {/* BACK BUTTON */}
@@ -259,27 +273,11 @@ export default function About() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
         onClick={() => navigate(-1)}
-        className="
-          fixed
-          top-5
-          left-5
-          z-50
-          flex
-          items-center
-          gap-2
-          px-4
-          py-2
-          rounded-full
-          border
-          border-white/15
-          bg-white/8
-          backdrop-blur-xl
-          hover:bg-white/15
-          hover:border-white/30
-          transition-all
-          duration-300
-          shadow-lg
-        "
+        className={`fixed top-5 left-5 z-50 flex items-center gap-2 px-4 py-2 rounded-full border backdrop-blur-xl transition-all duration-300 shadow-lg cursor-pointer ${
+          isLight
+            ? "border-zinc-300 bg-white/80 hover:bg-zinc-100 hover:border-zinc-400 text-zinc-900"
+            : "border-white/15 bg-white/8 hover:bg-white/15 hover:border-white/30 text-white"
+        }`}
       >
         <ArrowLeft size={18} />
         <span className="hidden sm:inline">Back</span>
@@ -297,43 +295,31 @@ export default function About() {
             delay: 0.2,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="
-            relative
-            w-full
-            max-w-4xl
-            h-[500px]
-            sm:h-[550px]
-            md:h-[600px]
-            rounded-3xl
-            border
-            border-white/10
-            bg-white/5
-            backdrop-blur-3xl
-            overflow-hidden
-            shadow-[0_20px_70px_rgba(0,0,0,0.5)]
-            group
-          "
+          className={`relative w-full max-w-4xl h-[500px] sm:h-[550px] md:h-[600px] rounded-3xl border backdrop-blur-3xl overflow-hidden group transition-colors duration-500 ${
+            isLight
+              ? "border-zinc-200 bg-zinc-50/90 shadow-[0_20px_70px_rgba(0,0,0,0.08)]"
+              : "border-white/10 bg-white/5 shadow-[0_20px_70px_rgba(0,0,0,0.5)]"
+          }`}
         >
           {/* GLASS LIGHT EFFECT */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/8 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+          <div
+            className={`absolute inset-0 bg-gradient-to-br via-transparent to-transparent pointer-events-none ${
+              isLight ? "from-white/60" : "from-white/8"
+            }`}
+          />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t via-transparent to-transparent pointer-events-none ${
+              isLight ? "from-zinc-200/30" : "from-black/20"
+            }`}
+          />
 
           {/* HEADER SECTION */}
           <div
-            className="
-              relative
-              z-20
-              flex
-              items-center
-              justify-center
-              px-6
-              py-6
-              sm:py-8
-              border-b
-              border-white/10
-              bg-black/30
-              backdrop-blur-2xl
-            "
+            className={`relative z-20 flex items-center justify-center px-6 py-6 sm:py-8 border-b backdrop-blur-2xl transition-colors duration-500 ${
+              isLight
+                ? "border-zinc-200 bg-white/80"
+                : "border-white/10 bg-black/30"
+            }`}
           >
             <h1
               className="
@@ -367,14 +353,9 @@ export default function About() {
             "
           >
             <div
-              className="
-                text-white/80
-                text-sm
-                sm:text-base
-                leading-relaxed
-                tracking-wide
-                space-y-6
-              "
+              className={`text-sm sm:text-base leading-relaxed tracking-wide space-y-6 ${
+                isLight ? "text-zinc-700" : "text-white/80"
+              }`}
             >
               <p>
                 I'm currently a Final Year student pursuing a Computer Science Engineering qualification. Over time, my passion has grown deeply into software development, core computer science concepts, and modern web technologies.
@@ -446,32 +427,11 @@ export default function About() {
           }}
           onClick={handleDownload}
           disabled={downloading}
-          className="
-            group
-            relative
-            overflow-hidden
-            flex
-            items-center
-            justify-center
-            gap-3
-            px-8
-            sm:px-10
-            py-3
-            sm:py-4
-            rounded-2xl
-            border
-            border-white/15
-            bg-white/8
-            backdrop-blur-xl
-            hover:bg-white/15
-            hover:border-white/30
-            disabled:opacity-50
-            disabled:cursor-not-allowed
-            transition-all
-            duration-300
-            shadow-[0_10px_40px_rgba(0,0,0,0.4)]
-            hover:shadow-[0_15px_50px_rgba(255,255,255,0.08)]
-          "
+          className={`group relative overflow-hidden flex items-center justify-center gap-3 px-8 sm:px-10 py-3 sm:py-4 rounded-2xl border backdrop-blur-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 cursor-pointer ${
+            isLight
+              ? "border-zinc-300 bg-zinc-900 text-white hover:bg-zinc-800 shadow-[0_10px_40px_rgba(0,0,0,0.14)]"
+              : "border-white/15 bg-white/8 hover:bg-white/15 hover:border-white/30 shadow-[0_10px_40px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_50px_rgba(255,255,255,0.08)]"
+          }`}
         >
           {/* BUTTON GLOW EFFECT */}
           <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-all duration-500" />

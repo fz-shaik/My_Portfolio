@@ -140,8 +140,21 @@
     border-color: var(--color-border);
   }
 
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    overscroll-behavior-y: none;
+  }
+
+  html.light {
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: inherit;
+    color: inherit;
+    overscroll-behavior-y: none;
+    transition: background-color 0.45s ease, color 0.45s ease;
   }
 }

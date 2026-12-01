@@ -21,9 +21,9 @@ export default function WelcomeScreen() {
       animate={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        scale: 1.05,
+        scale: 1.03,
         transition: {
-          duration: 1.2,
+          duration: 0.35,
           ease: [0.22, 1, 0.36, 1],
         },
       }}
@@ -39,7 +39,7 @@ export default function WelcomeScreen() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{
-          duration: 1.2,
+          duration: 0.35,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="relative text-center text-white flex flex-col items-center gap-5 w-full max-w-[340px]"
@@ -52,7 +52,7 @@ export default function WelcomeScreen() {
             hidden: {},
             visible: {
               transition: {
-                staggerChildren: 0.25,
+                staggerChildren: 0.08,
               },
             },
           }}
@@ -66,7 +66,7 @@ export default function WelcomeScreen() {
                   opacity: 0,
                   scale: 0.3,
                   rotate: -140,
-                  y: 60,
+                  y: 40,
                 },
                 visible: {
                   opacity: 1,
@@ -76,7 +76,7 @@ export default function WelcomeScreen() {
                 },
               }}
               transition={{
-                duration: 1.3,
+                duration: 0.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{
@@ -93,11 +93,11 @@ export default function WelcomeScreen() {
         <div className="flex flex-col items-center gap-1">
           <div className="flex items-center justify-center gap-2 flex-wrap">
             <motion.span
-              initial={{ opacity: 0, x: 120 }}
+              initial={{ opacity: 0, x: 60 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{
-                delay: 1,
-                duration: 1.1,
+                delay: 0.15,
+                duration: 0.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="text-[clamp(22px,5vw,34px)] font-black tracking-tight"
@@ -106,11 +106,11 @@ export default function WelcomeScreen() {
             </motion.span>
 
             <motion.span
-              initial={{ opacity: 0, x: -120 }}
+              initial={{ opacity: 0, x: -60 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{
-                delay: 1.2,
-                duration: 1.1,
+                delay: 0.25,
+                duration: 0.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="text-[clamp(22px,5vw,34px)] font-black tracking-tight"
@@ -120,11 +120,11 @@ export default function WelcomeScreen() {
           </div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 70 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              delay: 1.4,
-              duration: 1.2,
+              delay: 0.35,
+              duration: 0.4,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="text-[clamp(24px,6vw,38px)] font-black tracking-tight leading-tight text-center"

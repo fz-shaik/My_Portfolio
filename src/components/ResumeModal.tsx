@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { X, Download, FileText, ExternalLink, Mail, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { useTheme } from "@/context/ThemeContext";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const { isLight } = useTheme();
   if (!isOpen) return null;
 
   const handleDownload = () => {
@@ -199,25 +201,47 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md overflow-hidden">
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 backdrop-blur-md overflow-hidden ${
+        isLight ? "bg-black/45" : "bg-black/85"
+      }`}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative w-full max-w-4xl h-[92vh] max-h-[900px] bg-zinc-900 border border-white/15 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+        className={`relative w-full max-w-4xl h-[92vh] max-h-[900px] border rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col ${
+          isLight ? "bg-white border-zinc-200" : "bg-zinc-900 border-white/15"
+        }`}
       >
         {/* Header Bar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-black/60 backdrop-blur-xl shrink-0">
+        <div
+          className={`flex items-center justify-between px-4 sm:px-6 py-3.5 border-b backdrop-blur-xl shrink-0 ${
+            isLight ? "border-zinc-200 bg-zinc-50/90" : "border-white/10 bg-black/60"
+          }`}
+        >
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="p-2 rounded-lg bg-white/10 text-white">
+            <div
+              className={`p-2 rounded-lg ${
+                isLight ? "bg-zinc-200/80 text-zinc-900" : "bg-white/10 text-white"
+              }`}
+            >
               <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+              <h2
+                className={`text-xs sm:text-sm font-bold uppercase tracking-wider ${
+                  isLight ? "text-zinc-900" : "text-white"
+                }`}
+              >
                 Resume Preview
               </h2>
-              <p className="text-[10px] text-white/50 hidden sm:block">
+              <p
+                className={`text-[10px] hidden sm:block ${
+                  isLight ? "text-zinc-500" : "text-white/50"
+                }`}
+              >
                 SHAIK MOHAMMED FAYAZ — Full Stack Developer
               </p>
             </div>
@@ -226,7 +250,11 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={handleDownload}
-              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white text-black font-bold text-[11px] sm:text-xs tracking-wider uppercase hover:bg-zinc-200 active:scale-95 transition-all duration-200 shadow-md cursor-pointer"
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-bold text-[11px] sm:text-xs tracking-wider uppercase active:scale-95 transition-all duration-200 shadow-md cursor-pointer ${
+                isLight
+                  ? "bg-zinc-900 text-white hover:bg-zinc-800"
+                  : "bg-white text-black hover:bg-zinc-200"
+              }`}
             >
               <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span className="hidden sm:inline">Download PDF</span>
@@ -235,7 +263,11 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              className={`p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer ${
+                isLight
+                  ? "bg-zinc-200/80 hover:bg-zinc-300 text-zinc-900"
+                  : "bg-white/10 hover:bg-white/20 text-white"
+              }`}
               aria-label="Close"
             >
               <X className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -244,7 +276,13 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </div>
 
         {/* Scrollable Document Container */}
-        <div className="flex-1 overflow-y-auto p-3 sm:p-6 md:p-8 bg-zinc-950 flex justify-center items-start scrollbar-thin scrollbar-thumb-white/20">
+        <div
+          className={`flex-1 overflow-y-auto p-3 sm:p-6 md:p-8 flex justify-center items-start scrollbar-thin ${
+            isLight
+              ? "bg-zinc-100 scrollbar-thumb-zinc-300"
+              : "bg-zinc-950 scrollbar-thumb-white/20"
+          }`}
+        >
           <div className="w-full max-w-[760px] bg-white text-zinc-900 p-5 sm:p-8 md:p-11 shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-md sm:rounded-lg font-serif leading-relaxed text-xs sm:text-sm my-auto">
             {/* Resume Header */}
             <div className="text-center border-b-2 border-zinc-900 pb-3 mb-5">

@@ -1,6 +1,8 @@
 import { Code } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
 
 export default function AnimatedComputerSetup() {
+  const { isLight } = useTheme();
   // App.java Code block for continuous upward animation
   const javaCodeLines = [
     { line: 1, text: <span className="text-slate-500 italic">// Spring Boot Microservice Application</span> },
@@ -36,7 +38,13 @@ export default function AnimatedComputerSetup() {
 
       {/* BREATHING AMBIENT BACKGROUND GLOW (6s cycle) */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-        <div className="w-[320px] sm:w-[400px] h-[320px] sm:h-[400px] bg-gradient-to-tr from-sky-900/30 via-indigo-950/40 to-cyan-900/20 rounded-full blur-[80px] animate-breathe-glow" />
+        <div
+          className={`w-[320px] sm:w-[400px] h-[320px] sm:h-[400px] rounded-full blur-[80px] animate-breathe-glow ${
+            isLight
+              ? "bg-gradient-to-tr from-sky-300/35 via-indigo-200/35 to-cyan-200/25"
+              : "bg-gradient-to-tr from-sky-900/30 via-indigo-950/40 to-cyan-900/20"
+          }`}
+        />
       </div>
 
       {/* DRIFTING PARTICLES */}
@@ -44,7 +52,9 @@ export default function AnimatedComputerSetup() {
         {[...Array(12)].map((_, i) => (
           <div
             key={i}
-            className="absolute rounded-full bg-sky-400/40 animate-particle-drift"
+            className={`absolute rounded-full animate-particle-drift ${
+              isLight ? "bg-sky-500/45" : "bg-sky-400/40"
+            }`}
             style={{
               width: `${(i % 3) + 2}px`,
               height: `${(i % 3) + 2}px`,
@@ -321,7 +331,11 @@ export default function AnimatedComputerSetup() {
         </div>
 
         {/* DESK SURFACE SHADOW UNDER THE WORKSTATION SETUP */}
-        <div className="w-[90%] h-6 mt-3 bg-black/70 blur-xl rounded-full pointer-events-none" />
+        <div
+          className={`w-[90%] h-6 mt-3 blur-xl rounded-full pointer-events-none transition-colors duration-500 ${
+            isLight ? "bg-zinc-900/20" : "bg-black/70"
+          }`}
+        />
       </div>
 
       {/* STYLES & CUSTOM KEYFRAME ANIMATIONS */}
