@@ -121,7 +121,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <span>+91 9182622928</span> • 
             <a href="mailto:mfshaik03@gmail.com">mfshaik03@gmail.com</a> • 
             <a href="https://www.linkedin.com/in/shaik-mohammed-fayaz-4448672b3/" target="_blank">linkedin.com</a> • 
-            <a href="https://github.com/fayaz777-fz" target="_blank">github.com</a>
+            <a href="https://github.com/fz-shaik" target="_blank">github.com</a>
         </div>
     </div>
 
@@ -137,51 +137,74 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     <div class="section-title">Technical Skills</div>
     <ul>
         <li><span class="bold">Programming :</span> Java, C</li>
-        <li><span class="bold">Frontend & Backend :</span> React.js, HTML, CSS, Spring, Spring Boot, Node.js</li>
-        <li><span class="bold">Database Querying :</span> MySQL, MongoDB</li>
-        <li><span class="bold">Concepts :</span> Data Structures & Algorithms, OOP, REST APIs, JPA</li>
-        <li><span class="bold">Tools :</span> Git, VS Code, Eclipse IDE, IntelliJ IDEA, Google Antigravity</li>
+        <li><span class="bold">Programming Languages:</span> Java, C</li>
+        <li><span class="bold">Frontend Development:</span> HTML5, CSS3, React.js, JavaScript</li>
+        <li><span class="bold">Backend Development:</span> Spring Boot, Core Java, RESTful APIs</li>
+        <li><span class="bold">Database:</span> MySQL, MongoDB</li>
+        <li><span class="bold">Core Concepts:</span> Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), Database Management Systems (DBMS)</li>
+        <li><span class="bold">Development Tools & IDEs:</span> VS Code, Eclipse IDE, IntelliJ IDEA</li>
+        <li><span class="bold">Deployment & CI/CD:</span> Git, GitHub Actions, Vercel</li>
     </ul>
 
     <div class="section-title">Experience</div>
     <div class="flex-between">
-        <span><span class="bold">Java Full Stack Development Intern</span><br>Datavalley India Pvt. Ltd (Remote)</span>
-        <span style="text-align: right;"><span class="bold">May 2026 – July 2026</span><br><span class="tech-used">Technologies Used: Spring,Spring Boot, IntelliJ IDEA</span></span>
+        <span><span class="bold">Java Full Stack Development Intern</span>, Datavalley India Pvt. Ltd.</span>
+        <span class="bold">May 2026 – July 2026</span>
     </div>
     <ul>
-        <li>Completed an Online S-T Internship in Full Stack Development with Java, gaining hands-on experience in Core Java, JDBC, Servlets, JSP, Spring Boot, HTML, CSS and SQL.</li>
-        <li>Developed backend applications using Java and Spring Boot, following MVC architecture and building RESTful APIs.</li>
-        <li>Worked with MySQL for database operations, including CRUD functionality, database connectivity, and data management.</li>
+        <li>Completed 2-month internship in Java Full Stack Development, gaining hands-on experience in Core Java, JDBC, Servlets, JSP, Spring Boot, HTML, CSS, and SQL.</li>
+        <li>Developed backend applications using Java and Spring Boot with MVC architecture and RESTful APIs, integrating MySQL for database connectivity, CRUD operations, and data management.</li>
+        <li>Applied Java full-stack development skills to integrate frontend components with backend services and database operations.</li>
     </ul>
 
     <div class="section-title">Projects</div>
     <div class="flex-between">
-        <span><span class="bold">Vahaan Bazaar</span> | <i>Website</i></span>
-        <span class="bold">November 2025 -December 2025</span>
+        <span><span class="bold">Vahaan Bazaar – Full-Stack Vehicle Marketplace</span><br><i>React.js, Spring Boot, MongoDB, REST APIs, Vercel</i></span>
+        <span class="bold">Nov 2025 – Dec 2025</span>
     </div>
     <ul>
-        <li>Developed a full-stack online vehicle marketplace that enables users to buy and sell vehicles through a centralized digital platform.</li>
-        <li>Built features for vehicle listing, browsing, and management, providing a convenient alternative to traditional showroom-based vehicle transactions.</li>
-        <li>Implemented RESTful APIs and database operations to manage application data and core functionality.</li>
-        <li>Deployed the application on Vercel for accessible and reliable web hosting.</li>
+        <li>Developed a full-stack online vehicle marketplace enabling users to buy and sell vehicles through a centralized digital platform.</li>
+        <li>Built features for vehicle listing, browsing, and management, providing a convenient alternative to traditional showroom-based transactions.</li>
+        <li>Developed RESTful APIs and integrated MongoDB for database operations and application data management.</li>
+        <li>Deployed the application on Vercel for accessible web hosting.</li>
     </ul>
 
     <div class="flex-between" style="margin-top: 8px;">
-        <span><span class="bold">My Personal Portfolio</span> | <i>Frontend</i></span>
-        <span class="bold">June 2025 – July 2025</span>
+        <span><span class="bold">My Personal Portfolio</span><br><i>React.js, JavaScript, Tailwind CSS, HTML5, CSS3, Vercel</i></span>
+        <span class="bold">Jun 2025 – Jul 2025</span>
     </div>
     <ul>
-        <li>Designed a responsive personal portfolio website to showcase technical skills, projects, education, certifications, and professional experience, featuring direct links to GitHub repositories and live project demos</li>
+        <li>Designed and developed a responsive personal portfolio website showcasing technical skills, projects, education, certifications, and experience.</li>
         <li>Built interactive UI components with modern design, smooth animations, and responsive layouts for an engaging user experience.</li>
-        <li>Integrated structured sections for projects, skills, experience, and certifications to present professional information effectively.</li>
-        <li>Gained hands-on experience with React.js, TypeScript, Tailwind CSS, HTML, and CSS while developing and deploying a responsive personal portfolio website.</li>
+        <li>Integrated direct links to GitHub repositories and live project demonstrations, and deployed the portfolio using GitHub Actions.</li>
     </ul>
 
-    <div class="section-title">Awards & Certifications</div>
+    <div class="flex-between" style="margin-top: 8px;">
+        <span><span class="bold">Kondaveedu – Historical Tourism Mobile Application</span><br><i>Flutter, Google Antigravity, AI-Assisted Development</i></span>
+        <span class="bold">Feb 2026 – Apr 2026</span>
+    </div>
     <ul>
-        <li><span class="bold">Web Development – Simplilearn :</span> Completed foundational training in web development, gaining knowledge of web technologies and responsive web application development.</li>
-        <li><span class="bold">Generative AI by Google Cloud :</span> Earned 22 Skill Badges across Beginner, Advanced, and GAIL pathways, gaining knowledge of Generative AI and prompt engineering techniques.</li>
-        <li><span class="bold">Appreciation Certificate – College :</span> Recognized by the college for designing a tourism application (using AI Tools) to promote Kondaveedu, representing the college and showcasing the project to the Palnadu District Collector.</li>
+        <li>Developed a tourism mobile application in collaboration with a college team to promote Kondaveedu Fort, a historical landmark in Palnadu district, by showcasing its heritage and tourist attractions.</li>
+        <li>Integrated tourism-related features to provide information about attractions, exploration, trekking, viewpoints, and other visitor activities.</li>
+        <li>Utilized AI-assisted development tools to support application development and UI design, creating a structured and user-friendly interface.</li>
+        <li>Assisted in deploying the application through the college’s Google Play Console account for initial testing.</li>
+    </ul>
+
+    <div class="section-title">Education</div>
+    <div class="flex-between">
+        <span><span class="bold">B.Tech in Computer Science and Engineering</span>, Narasaraopeta Engineering College, CGPA 8.5</span>
+        <span class="bold">2027</span>
+    </div>
+    <div class="flex-between">
+        <span><span class="bold">Intermediate (MPC)</span>, Sri Chaitanya Junior College, Narasaraopet, 86%</span>
+        <span class="bold">2023</span>
+    </div>
+
+    <div class="section-title">Certifications & Achievements</div>
+    <ul>
+        <li><span class="bold">Web Development – Simplilearn SkillUp:</span> Completed foundational training in web technologies and responsive web development.</li>
+        <li><span class="bold">Generative AI – Google Cloud:</span> Earned 22 Skill Badges across Beginner, Advanced, and GAIL pathways in Generative AI and prompt engineering.</li>
+        <li><span class="bold">College Appreciation Certificate:</span> Recognized for developing a Kondaveedu tourism app using AI tools and presenting it to the Palnadu District Collector.</li>
     </ul>
 
     <script>
@@ -324,7 +347,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <span className="text-zinc-300 hidden sm:inline">•</span>
 
                 <a
-                  href="https://github.com/fayaz777-fz"
+                  href="https://github.com/fz-shaik"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:text-blue-600 font-medium transition-colors"
@@ -338,52 +361,42 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Summary */}
             <div className="mb-5">
               <h2 className="text-xs sm:text-sm font-sans font-bold uppercase tracking-widest text-zinc-900 border-b-1.5 border-zinc-800 pb-1 mb-2">
-                Summary
+                Professional Summary
               </h2>
               <p className="text-zinc-800 text-xs sm:text-[13px] leading-relaxed">
-                Driven Computer Science Engineering student with strong proficiency in Data Structures & Algorithms and
-                Object-Oriented Programming. Skilled in Java, Spring Boot, React.js, MySQL, and REST APIs, with hands-on
-                experience in full-stack development.Ready to solve real-world problems, and contribute to innovative solutions.
+                Driven Computer Science Engineering student with strong foundations in Data Structures &amp; Algorithms and
+                Object-Oriented Programming (OOP). Proficient in Java, Spring Boot, React.js, MySQL, and REST APIs, with hands-on
+                experience in full-stack development. Passionate about solving challenges, embracing new technologies, and building
+                scalable software solutions.
               </p>
-            </div>
-
-            {/* Education */}
-            <div className="mb-5">
-              <h2 className="text-xs sm:text-sm font-sans font-bold uppercase tracking-widest text-zinc-900 border-b-1.5 border-zinc-800 pb-1 mb-2">
-                Education
-              </h2>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 text-xs sm:text-[13px] text-zinc-800">
-                <div>
-                  <h3 className="font-bold text-zinc-900">B.Tech. Computer Science Engineering</h3>
-                  <p className="italic text-zinc-700">Narasaraopeta Engineering College, Narasaraopeta</p>
-                </div>
-                <div className="sm:text-right shrink-0 font-sans">
-                  <span className="font-bold text-zinc-900 block sm:inline">Graduate: 2027</span>
-                  <span className="text-zinc-700 block sm:inline sm:ml-2">CGPA: 8.2 / 10</span>
-                </div>
-              </div>
             </div>
 
             {/* Technical Skills */}
             <div className="mb-5">
               <h2 className="text-xs sm:text-sm font-sans font-bold uppercase tracking-widest text-zinc-900 border-b-1.5 border-zinc-800 pb-1 mb-2">
-                Technical Skills
+                Skills
               </h2>
               <ul className="list-disc pl-4 text-xs sm:text-[13px] text-zinc-800 space-y-1">
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Programming :</span> Java, C
+                  <span className="font-bold text-zinc-900 font-sans">Programming Languages:</span> Java, C
                 </li>
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Frontend & Backend :</span> React.js, HTML, CSS, Spring, Spring Boot, Node.js
+                  <span className="font-bold text-zinc-900 font-sans">Frontend Development:</span> HTML5, CSS3, React.js, JavaScript
                 </li>
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Database Querying :</span> MySQL, MongoDB
+                  <span className="font-bold text-zinc-900 font-sans">Backend Development:</span> Spring Boot, Core Java, RESTful APIs
                 </li>
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Concepts :</span> Data Structures & Algorithms, OOP, REST APIs, JPA
+                  <span className="font-bold text-zinc-900 font-sans">Database:</span> MySQL, MongoDB
                 </li>
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Tools :</span> Git, VS Code, Eclipse IDE, IntelliJ IDEA, Google Antigravity
+                  <span className="font-bold text-zinc-900 font-sans">Core Concepts:</span> Data Structures &amp; Algorithms (DSA), Object-Oriented Programming (OOP), Database Management Systems (DBMS)
+                </li>
+                <li>
+                  <span className="font-bold text-zinc-900 font-sans">Development Tools &amp; IDEs:</span> VS Code, Eclipse IDE, IntelliJ IDEA
+                </li>
+                <li>
+                  <span className="font-bold text-zinc-900 font-sans">Deployment &amp; CI/CD:</span> Git, GitHub Actions, Vercel
                 </li>
               </ul>
             </div>
@@ -397,25 +410,19 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
                   <div>
                     <h3 className="font-bold text-xs sm:text-[13px] text-zinc-900">
-                      Java Full Stack Development Intern
+                      Java Full Stack Development Intern, <span className="font-normal">Datavalley India Pvt. Ltd.</span>
                     </h3>
-                    <p className="text-xs text-zinc-700 font-sans">
-                      Datavalley India Pvt. Ltd (Remote)
-                    </p>
                   </div>
                   <div className="sm:text-right shrink-0">
                     <span className="font-bold text-xs text-zinc-900 font-sans block sm:inline">
                       May 2026 – July 2026
                     </span>
-                    <p className="text-[11px] italic text-zinc-600 font-sans">
-                      Technologies Used: Spring,Spring Boot, IntelliJ IDEA
-                    </p>
                   </div>
                 </div>
                 <ul className="list-disc pl-4 text-xs sm:text-[13px] text-zinc-800 space-y-1 mt-1.5">
-                  <li>Completed an Online S-T Internship in Full Stack Development with Java, gaining hands-on experience in Core Java, JDBC, Servlets, JSP, Spring Boot, HTML, CSS and SQL.</li>
-                  <li>Developed backend applications using Java and Spring Boot, following MVC architecture and building RESTful APIs.</li>
-                  <li>Worked with MySQL for database operations, including CRUD functionality, database connectivity, and data management.</li>
+                  <li>Completed 2-month internship in Java Full Stack Development, gaining hands-on experience in Core Java, JDBC, Servlets, JSP, Spring Boot, HTML, CSS, and SQL.</li>
+                  <li>Developed backend applications using Java and Spring Boot with MVC architecture and RESTful APIs, integrating MySQL for database connectivity, CRUD operations, and data management.</li>
+                  <li>Applied Java full-stack development skills to integrate frontend components with backend services and database operations.</li>
                 </ul>
               </div>
             </div>
@@ -429,54 +436,106 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <div className="space-y-3.5">
                 <div>
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                    <h3 className="font-bold text-xs sm:text-[13px] text-zinc-900">
-                      Vahaan Bazaar <span className="font-normal italic">| Website</span>
-                    </h3>
+                    <div>
+                      <h3 className="font-bold text-xs sm:text-[13px] text-zinc-900">
+                        Vahaan Bazaar – Full-Stack Vehicle Marketplace
+                      </h3>
+                      <p className="text-[11px] italic text-zinc-600 font-sans">
+                        React.js, Spring Boot, MongoDB, REST APIs, Vercel
+                      </p>
+                    </div>
                     <span className="font-bold text-xs text-zinc-900 font-sans shrink-0">
-                      November 2025 -December 2025
+                      Nov 2025 – Dec 2025
                     </span>
                   </div>
                   <ul className="list-disc pl-4 text-xs sm:text-[13px] text-zinc-800 space-y-1 mt-1">
-                    <li>Developed a full-stack online vehicle marketplace that enables users to buy and sell vehicles through a centralized digital platform.</li>
-                    <li>Built features for vehicle listing, browsing, and management, providing a convenient alternative to traditional showroom-based vehicle transactions.</li>
-                    <li>Implemented RESTful APIs and database operations to manage application data and core functionality.</li>
-                    <li>Deployed the application on Vercel for accessible and reliable web hosting.</li>
+                    <li>Developed a full-stack online vehicle marketplace enabling users to buy and sell vehicles through a centralized digital platform.</li>
+                    <li>Built features for vehicle listing, browsing, and management, providing a convenient alternative to traditional showroom-based transactions.</li>
+                    <li>Developed RESTful APIs and integrated MongoDB for database operations and application data management.</li>
+                    <li>Deployed the application on Vercel for accessible web hosting.</li>
                   </ul>
                 </div>
 
                 <div>
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                    <h3 className="font-bold text-xs sm:text-[13px] text-zinc-900">
-                      My Personal Portfolio <span className="font-normal italic">| Frontend</span>
-                    </h3>
+                    <div>
+                      <h3 className="font-bold text-xs sm:text-[13px] text-zinc-900">
+                        My Personal Portfolio
+                      </h3>
+                      <p className="text-[11px] italic text-zinc-600 font-sans">
+                        React.js, JavaScript, Tailwind CSS, HTML5, CSS3, Vercel
+                      </p>
+                    </div>
                     <span className="font-bold text-xs text-zinc-900 font-sans shrink-0">
-                      June 2025 – July 2025
+                      Jun 2025 – Jul 2025
                     </span>
                   </div>
                   <ul className="list-disc pl-4 text-xs sm:text-[13px] text-zinc-800 space-y-1 mt-1">
-                    <li>Designed a responsive personal portfolio website to showcase technical skills, projects, education, certifications, and professional experience, featuring direct links to GitHub repositories and live project demos</li>
+                    <li>Designed and developed a responsive personal portfolio website showcasing technical skills, projects, education, certifications, and experience.</li>
                     <li>Built interactive UI components with modern design, smooth animations, and responsive layouts for an engaging user experience.</li>
-                    <li>Integrated structured sections for projects, skills, experience, and certifications to present professional information effectively.</li>
-                    <li>Gained hands-on experience with React.js, TypeScript, Tailwind CSS, HTML, and CSS while developing and deploying a responsive personal portfolio website.</li>
+                    <li>Integrated direct links to GitHub repositories and live project demonstrations, and deployed the portfolio using GitHub Actions.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                    <div>
+                      <h3 className="font-bold text-xs sm:text-[13px] text-zinc-900">
+                        Kondaveedu – Historical Tourism Mobile Application
+                      </h3>
+                      <p className="text-[11px] italic text-zinc-600 font-sans">
+                        Flutter, Google Antigravity, AI-Assisted Development
+                      </p>
+                    </div>
+                    <span className="font-bold text-xs text-zinc-900 font-sans shrink-0">
+                      Feb 2026 – Apr 2026
+                    </span>
+                  </div>
+                  <ul className="list-disc pl-4 text-xs sm:text-[13px] text-zinc-800 space-y-1 mt-1">
+                    <li>Developed a tourism mobile application in collaboration with a college team to promote Kondaveedu Fort, a historical landmark in Palnadu district, by showcasing its heritage and tourist attractions.</li>
+                    <li>Integrated tourism-related features to provide information about attractions, exploration, trekking, viewpoints, and other visitor activities.</li>
+                    <li>Utilized AI-assisted development tools to support application development and UI design, creating a structured and user-friendly interface.</li>
+                    <li>Assisted in deploying the application through the college’s Google Play Console account for initial testing.</li>
                   </ul>
                 </div>
               </div>
             </div>
 
-            {/* Awards & Certifications */}
+            {/* Education */}
+            <div className="mb-5">
+              <h2 className="text-xs sm:text-sm font-sans font-bold uppercase tracking-widest text-zinc-900 border-b-1.5 border-zinc-800 pb-1 mb-2">
+                Education
+              </h2>
+              <div className="space-y-1.5 text-xs sm:text-[13px] text-zinc-800">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                  <div>
+                    <span className="font-bold text-zinc-900">B.Tech in Computer Science and Engineering</span>, Narasaraopeta Engineering College, CGPA 8.5
+                  </div>
+                  <span className="font-bold text-zinc-900 font-sans shrink-0">2027</span>
+                </div>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                  <div>
+                    <span className="font-bold text-zinc-900">Intermediate (MPC)</span>, Sri Chaitanya Junior College, Narasaraopet, 86%
+                  </div>
+                  <span className="font-bold text-zinc-900 font-sans shrink-0">2023</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Certifications & Achievements */}
             <div>
               <h2 className="text-xs sm:text-sm font-sans font-bold uppercase tracking-widest text-zinc-900 border-b-1.5 border-zinc-800 pb-1 mb-2">
-                Awards & Certifications
+                Certifications &amp; Achievements
               </h2>
               <ul className="list-disc pl-4 text-xs sm:text-[13px] text-zinc-800 space-y-2">
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Web Development – Simplilearn :</span> Completed foundational training in web development, gaining knowledge of web technologies and responsive web application development.
+                  <span className="font-bold text-zinc-900 font-sans">Web Development – Simplilearn SkillUp:</span> Completed foundational training in web technologies and responsive web development.
                 </li>
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Generative AI by Google Cloud :</span> Earned 22 Skill Badges across Beginner, Advanced, and GAIL pathways, gaining knowledge of Generative AI and prompt engineering techniques.
+                  <span className="font-bold text-zinc-900 font-sans">Generative AI – Google Cloud:</span> Earned 22 Skill Badges across Beginner, Advanced, and GAIL pathways in Generative AI and prompt engineering.
                 </li>
                 <li>
-                  <span className="font-bold text-zinc-900 font-sans">Appreciation Certificate – College :</span> Recognized by the college for designing a tourism application (using AI Tools) to promote Kondaveedu, representing the college and showcasing the project to the Palnadu District Collector.
+                  <span className="font-bold text-zinc-900 font-sans">College Appreciation Certificate:</span> Recognized for developing a Kondaveedu tourism app using AI tools and presenting it to the Palnadu District Collector.
                 </li>
               </ul>
             </div>

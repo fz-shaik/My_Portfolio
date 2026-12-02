@@ -187,7 +187,11 @@ export default function FrontendDeveloperSection() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.9 }}
             onClick={() => setShowSetup((s) => !s)}
-            className="inline-flex items-center gap-2 border border-accent text-accent px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold hover:bg-accent hover:text-black transition-all duration-200 rounded-full relative z-20 cursor-pointer"
+            className={`inline-flex items-center gap-2 border px-6 py-3 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-200 rounded-full relative z-20 cursor-pointer ${
+              isLight
+                ? "border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white"
+                : "border-sky-400/80 text-sky-300 hover:bg-sky-400 hover:text-black"
+            }`}
           >
             {showSetup ? "Hide Card" : "Show Card"}
           </motion.button>

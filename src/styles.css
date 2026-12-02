@@ -144,6 +144,7 @@
     background-color: #000000;
     color: #ffffff;
     overscroll-behavior-y: none;
+    scroll-behavior: smooth;
   }
 
   html.light {

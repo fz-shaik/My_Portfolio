@@ -1,5 +1,5 @@
-import { Menu, X } from "lucide-react";
 import { useEffect, useState, lazy, Suspense } from "react";
+import { Menu, X } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
@@ -13,6 +13,8 @@ import ThemeLamp from "@/components/ThemeLamp";
 import { useTheme } from "@/context/ThemeContext";
 import { Routes, Route } from "react-router-dom";
 import About from "./pages/About";
+import VahaanBazaar from "./pages/VahaanBazaar";
+import ProjectDetail from "./pages/ProjectDetail";
 
 const BandCard = lazy(() => import("@/components/BandCard"));
 
@@ -76,33 +78,29 @@ export default function App() {
     <Routes>
       <Route path="/" element={
         <div
-          className={`min-h-screen overflow-x-hidden transition-colors duration-500 ${
-            isLight ? "bg-white text-zinc-900" : "bg-black text-white"
-          }`}
+          className={`min-h-screen overflow-x-hidden transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+            }`}
         >
           <AnimatePresence>{showWelcome && <WelcomeScreen />}</AnimatePresence>
 
           <nav
-            className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-4 md:py-5 backdrop-blur-xl border-b transition-colors duration-500 ${
-              isLight
+            className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-4 md:py-5 backdrop-blur-xl border-b transition-colors duration-500 ${isLight
                 ? "bg-white/85 border-zinc-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
                 : "bg-black/80 border-white/10"
-            }`}
+              }`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <span
-                className={`text-[10px] md:text-xs tracking-[0.18em] sm:tracking-[0.3em] uppercase font-medium truncate transition-colors duration-500 ${
-                  isLight ? "text-zinc-700" : "text-white/70"
-                }`}
+                className={`text-[10px] md:text-xs tracking-[0.18em] sm:tracking-[0.3em] uppercase font-medium truncate transition-colors duration-500 ${isLight ? "text-zinc-700" : "text-white/70"
+                  }`}
               >
                 SHAIK MOHAMMED FAYAZ
                 <span className="hidden sm:inline"> · SOFTWARE ENGINEER</span>
               </span>
             </div>
             <ul
-              className={`hidden md:flex items-center gap-10 text-xs tracking-widest uppercase transition-colors duration-500 ${
-                isLight ? "text-zinc-600" : "text-white/70"
-              }`}
+              className={`hidden md:flex items-center gap-10 text-xs tracking-widest uppercase transition-colors duration-500 ${isLight ? "text-zinc-600" : "text-white/70"
+                }`}
             >
               <li
                 onClick={() =>
@@ -110,11 +108,10 @@ export default function App() {
                     behavior: "smooth",
                   })
                 }
-                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
-                  isLight
+                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${isLight
                     ? "hover:text-zinc-950 after:bg-zinc-950"
                     : "hover:text-white after:bg-white"
-                }`}
+                  }`}
               >
                 Home
               </li>
@@ -125,11 +122,10 @@ export default function App() {
                     behavior: "smooth",
                   })
                 }
-                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
-                  isLight
+                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${isLight
                     ? "hover:text-zinc-950 after:bg-zinc-950"
                     : "hover:text-white after:bg-white"
-                }`}
+                  }`}
               >
                 About
               </li>
@@ -140,11 +136,10 @@ export default function App() {
                     behavior: "smooth",
                   })
                 }
-                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
-                  isLight
+                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${isLight
                     ? "hover:text-zinc-950 after:bg-zinc-950"
                     : "hover:text-white after:bg-white"
-                }`}
+                  }`}
               >
                 Showcase
               </li>
@@ -155,11 +150,10 @@ export default function App() {
                     behavior: "smooth",
                   })
                 }
-                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
-                  isLight
+                className={`relative transition-colors cursor-pointer after:absolute after:left-0 after:-bottom-1 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${isLight
                     ? "hover:text-zinc-950 after:bg-zinc-950"
                     : "hover:text-white after:bg-white"
-                }`}
+                  }`}
               >
                 Contact
               </li>
@@ -167,9 +161,8 @@ export default function App() {
 
             <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
               <div
-                className={`hidden min-[350px]:block text-[9px] md:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase transition-colors duration-500 ${
-                  isLight ? "text-zinc-600" : "text-white/70"
-                }`}
+                className={`hidden min-[350px]:block text-[9px] md:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase transition-colors duration-500 ${isLight ? "text-zinc-600" : "text-white/70"
+                  }`}
               >
                 {time}
               </div>
@@ -179,9 +172,8 @@ export default function App() {
               <button
                 onClick={() => setMobileMenu(!mobileMenu)}
                 aria-label={mobileMenu ? "Close menu" : "Open menu"}
-                className={`md:hidden z-50 transition-colors duration-300 ${
-                  isLight ? "text-zinc-900" : "text-white"
-                }`}
+                className={`md:hidden z-50 transition-colors duration-300 ${isLight ? "text-zinc-900" : "text-white"
+                  }`}
               >
                 {mobileMenu ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -191,16 +183,14 @@ export default function App() {
 
           {mobileMenu && (
             <div
-              className={`fixed inset-0 z-40 backdrop-blur-xl flex flex-col items-center justify-center gap-10 uppercase tracking-[0.3em] text-sm md:hidden transition-colors duration-500 ${
-                isLight ? "bg-white/95 text-zinc-900" : "bg-black/95 text-white"
-              }`}
+              className={`fixed inset-0 z-40 backdrop-blur-xl flex flex-col items-center justify-center gap-10 uppercase tracking-[0.3em] text-sm md:hidden transition-colors duration-500 ${isLight ? "bg-white/95 text-zinc-900" : "bg-black/95 text-white"
+                }`}
             >
 
               <div className="absolute top-28 text-center">
                 <p
-                  className={`text-[10px] tracking-[0.3em] mb-2 ${
-                    isLight ? "text-zinc-400" : "text-white/40"
-                  }`}
+                  className={`text-[10px] tracking-[0.3em] mb-2 ${isLight ? "text-zinc-400" : "text-white/40"
+                    }`}
                 >
                   TIME
                 </p>
@@ -217,9 +207,8 @@ export default function App() {
                   });
                   setMobileMenu(false);
                 }}
-                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${
-                  isLight ? "after:bg-zinc-900" : "after:bg-white"
-                }`}
+                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${isLight ? "after:bg-zinc-900" : "after:bg-white"
+                  }`}
               >
                 Home
               </button>
@@ -231,9 +220,8 @@ export default function App() {
                   });
                   setMobileMenu(false);
                 }}
-                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${
-                  isLight ? "after:bg-zinc-900" : "after:bg-white"
-                }`}
+                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${isLight ? "after:bg-zinc-900" : "after:bg-white"
+                  }`}
               >
                 About
               </button>
@@ -245,9 +233,8 @@ export default function App() {
                   });
                   setMobileMenu(false);
                 }}
-                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${
-                  isLight ? "after:bg-zinc-900" : "after:bg-white"
-                }`}
+                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${isLight ? "after:bg-zinc-900" : "after:bg-white"
+                  }`}
               >
                 Showcase
               </button>
@@ -259,24 +246,22 @@ export default function App() {
                   });
                   setMobileMenu(false);
                 }}
-                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${
-                  isLight ? "after:bg-zinc-900" : "after:bg-white"
-                }`}
+                className={`relative after:absolute after:left-0 after:-bottom-2 after:h-[1px] after:w-0 after:transition-all hover:after:w-full ${isLight ? "after:bg-zinc-900" : "after:bg-white"
+                  }`}
               >
                 Contact
               </button>
 
               <div className="flex items-center gap-4 mt-4">
                 <a
-                  href="https://github.com/fayaz777-fz"
+                  href="https://github.com/fz-shaik"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className={`flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-200 ${
-                    isLight
+                  className={`flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-200 ${isLight
                       ? "bg-zinc-100 border-zinc-300 text-zinc-900 hover:bg-zinc-200"
                       : "bg-white/5 border-white/15 text-white hover:bg-white/15"
-                  }`}
+                    }`}
                 >
                   <FaGithub size={20} />
                 </a>
@@ -306,9 +291,8 @@ export default function App() {
 
           <section
             id="Home"
-            className={`relative w-full h-screen min-h-[640px] overflow-hidden transition-colors duration-500 ${
-              isLight ? "bg-white text-zinc-900" : "bg-black text-white"
-            }`}
+            className={`relative w-full h-screen min-h-[640px] overflow-hidden transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+              }`}
           >
             {/* ANIMATED COMPUTER SETUP CONTAINER */}
             <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full md:w-[50%] lg:w-[48%] h-[85%] max-h-[680px] z-20 pointer-events-auto flex items-center justify-center pr-2 md:pr-10">
@@ -318,9 +302,8 @@ export default function App() {
             {/* TEXT OVERLAY */}
             <div className="relative z-10 w-full h-full flex flex-col justify-between px-6 md:px-12 pt-24 pb-10 pointer-events-none">
               <h1
-                className={`font-sans font-extrabold tracking-tight leading-none text-[clamp(20px,3.8vw,52px)] whitespace-nowrap overflow-hidden transition-all duration-300 pointer-events-none select-none ${
-                  isLight ? "text-zinc-950" : "text-white"
-                }`}
+                className={`font-sans font-extrabold tracking-tight leading-none text-[clamp(20px,3.8vw,52px)] whitespace-nowrap overflow-hidden transition-all duration-300 pointer-events-none select-none ${isLight ? "text-zinc-950" : "text-white"
+                  }`}
               >
                 {displayed || "\u00A0"}
                 <span className="animate-pulse text-sky-500 font-mono ml-1">|</span>
@@ -328,18 +311,16 @@ export default function App() {
 
               <div className="mt-8 md:mt-12 space-y-2 pointer-events-auto max-w-xl">
                 <p
-                  className={`text-left text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug font-[Poppins] font-semibold tracking-wide text-transparent bg-clip-text bg-[length:200%_auto] bg-gradient-to-r animate-[shine_4s_linear_infinite] ${
-                    isLight
+                  className={`text-left text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug font-[Poppins] font-semibold tracking-wide text-transparent bg-clip-text bg-[length:200%_auto] bg-gradient-to-r animate-[shine_4s_linear_infinite] ${isLight
                       ? "from-zinc-950 via-zinc-500 to-zinc-950"
                       : "from-white via-white/70 to-white"
-                  }`}
+                    }`}
                 >
                   Building Scalable Software Systems.
                 </p>
                 <p
-                  className={`text-left text-xs sm:text-sm md:text-base font-mono tracking-widest flex items-center gap-2 transition-colors duration-500 ${
-                    isLight ? "text-zinc-700" : "text-white/70"
-                  }`}
+                  className={`text-left text-xs sm:text-sm md:text-base font-mono tracking-widest flex items-center gap-2 transition-colors duration-500 ${isLight ? "text-zinc-700" : "text-white/70"
+                    }`}
                 >
                   <span className={`font-bold ${isLight ? "text-zinc-400" : "text-white/40"}`}>
                     &rarr;
@@ -347,9 +328,8 @@ export default function App() {
                   Building modern web experiences
                 </p>
                 <p
-                  className={`text-left text-xs sm:text-sm md:text-base font-mono tracking-widest flex items-center gap-2 transition-colors duration-500 ${
-                    isLight ? "text-zinc-700" : "text-white/70"
-                  }`}
+                  className={`text-left text-xs sm:text-sm md:text-base font-mono tracking-widest flex items-center gap-2 transition-colors duration-500 ${isLight ? "text-zinc-700" : "text-white/70"
+                    }`}
                 >
                   <span className={`font-bold ${isLight ? "text-zinc-400" : "text-white/40"}`}>
                     &rarr;
@@ -361,31 +341,28 @@ export default function App() {
               {/* Social Links Stack — 3 lines stacked vertically with labels */}
               <div className="flex flex-col gap-2.5 mt-5 pointer-events-auto">
                 <a
-                  href="https://github.com/fayaz777-fz"
+                  href="https://github.com/fz-shaik"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className={`inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-wider group transition-all duration-300 w-fit ${
-                    isLight
+                  className={`inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-wider group transition-all duration-300 w-fit ${isLight
                       ? "text-zinc-700 hover:text-zinc-950"
                       : "text-white/80 hover:text-white"
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`flex items-center justify-center w-9 h-9 rounded-full border group-hover:scale-105 transition-all duration-300 ${
-                      isLight
+                    className={`flex items-center justify-center w-9 h-9 rounded-full border group-hover:scale-105 transition-all duration-300 ${isLight
                         ? "bg-zinc-100 border-zinc-300 group-hover:bg-zinc-200 group-hover:border-zinc-400"
                         : "bg-white/5 border-white/15 group-hover:bg-white/15 group-hover:border-white/30"
-                    }`}
+                      }`}
                   >
                     <FaGithub size={18} />
                   </span>
                   <span
-                    className={`font-semibold group-hover:translate-x-0.5 transition-all duration-300 ${
-                      isLight
+                    className={`font-semibold group-hover:translate-x-0.5 transition-all duration-300 ${isLight
                         ? "text-zinc-900 group-hover:text-black"
                         : "text-white/90 group-hover:text-white"
-                    }`}
+                      }`}
                   >
                     GitHub
                   </span>
@@ -417,9 +394,8 @@ export default function App() {
                     <SiLeetcode size={16} />
                   </span>
                   <span
-                    className={`font-semibold group-hover:translate-x-0.5 transition-all duration-300 ${
-                      isLight ? "text-[#d97706]" : "text-[#FFA116]"
-                    }`}
+                    className={`font-semibold group-hover:translate-x-0.5 transition-all duration-300 ${isLight ? "text-[#d97706]" : "text-[#FFA116]"
+                      }`}
                   >
                     LeetCode
                   </span>
@@ -428,9 +404,8 @@ export default function App() {
 
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mt-auto pointer-events-none">
                 <p
-                  className={`relative text-sm sm:text-base lg:text-2xl leading-relaxed max-w-md font-[cursive] italic font-semibold tracking-wider pointer-events-auto transition-colors duration-500 ${
-                    isLight ? "text-zinc-900" : "text-white"
-                  }`}
+                  className={`relative text-sm sm:text-base lg:text-2xl leading-relaxed max-w-md font-[cursive] italic font-semibold tracking-wider pointer-events-auto transition-colors duration-500 ${isLight ? "text-zinc-900" : "text-white"
+                    }`}
                 >
                   PASSIONATE COMPUTER SCIENCE ENGINEERING STUDENT
                 </p>
@@ -440,17 +415,15 @@ export default function App() {
           </section>
 
           <div
-            className={`border-t py-5 overflow-hidden transition-colors duration-500 ${
-              isLight ? "bg-zinc-50 border-zinc-200" : "bg-black border-white/10"
-            }`}
+            className={`border-t py-5 overflow-hidden transition-colors duration-500 ${isLight ? "bg-zinc-50 border-zinc-200" : "bg-black border-white/10"
+              }`}
           >
             <div className="flex items-center gap-16 animate-marquee whitespace-nowrap">
               {[...logos, ...logos, ...logos].map((logo, i) => (
                 <span
                   key={i}
-                  className={`text-xs tracking-[0.3em] uppercase font-medium transition-colors duration-500 ${
-                    isLight ? "text-zinc-500" : "text-white/40"
-                  }`}
+                  className={`text-xs tracking-[0.3em] uppercase font-medium transition-colors duration-500 ${isLight ? "text-zinc-500" : "text-white/40"
+                    }`}
                 >
                   {logo}
                 </span>
@@ -479,10 +452,12 @@ export default function App() {
             <ContactSection />
           </section>
         </div>
-      } 
-    />
+      }
+      />
 
       <Route path="/about" element={<About />} />
+      <Route path="/project/vahaan-bazaar" element={<VahaanBazaar />} />
+      <Route path="/project/:slug" element={<ProjectDetail />} />
     </Routes>
 
   );

@@ -171,8 +171,8 @@ export default function ThemeLamp() {
 
           {/* Lamp shade SVG */}
           <svg
-            width="28"
-            height="17"
+            width="34"
+            height="21"
             viewBox="0 0 32 20"
             fill="none"
             className="overflow-visible"

@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useTheme } from "@/context/ThemeContext";
@@ -25,64 +26,70 @@ const projects = [
   {
     tech: "web development-VAHAAN BAZAAR",
     thumbnail: import.meta.env.BASE_URL + "assets/vahaan_bazaar.jpg",
-    github: "https://github.com/fayaz777-fz/Vahaan_Bazaar",
+    github: "https://github.com/fz-shaik/Vahaan_Bazaar",
+    detailPath: "/project/vahaan-bazaar",
   },
   {
     tech: "APP DEVELOPMENT -TOURIST APP",
     thumbnail: import.meta.env.BASE_URL + "assets/tourist_app.png",
-    github: "https://github.com/fayaz777-fz/Tourist-App",
+    github: "https://github.com/fz-shaik/Tourist-App",
+    detailPath: "/project/tourist-app",
   },
   {
     tech: "AI Web Studio-code generator",
-   thumbnail: import.meta.env.BASE_URL + "assets/website.png",
-    github: "https://github.com/fayaz777-fz/Ai-webpage-designer",
+    thumbnail: import.meta.env.BASE_URL + "assets/website.png",
+    github: "https://github.com/fz-shaik/Ai-webpage-designer",
+    detailPath: "/project/ai-web-studio",
   },
   {
     tech: "PERSONAL PORTFOLIO WEBSITE",
-   thumbnail: import.meta.env.BASE_URL + "assets/portfolio_preview.png",
-    github: "https://github.com/fayaz777-fz/My_Portfolio",
+    thumbnail: import.meta.env.BASE_URL + "assets/portfolio_preview.png",
+    github: "https://github.com/fz-shaik/My_Portfolio",
+    detailPath: "/project/personal-portfolio",
   },
 ];
+
+const base = import.meta.env.BASE_URL;
 
 const certificates = [
   {
     title: "Google Cloud",
     tech: "Generative AI",
-    thumbnail: "/assets/gcp_cert.png",
-    pdf: "/certificates/gen_ai_certificate.pdf",
+    thumbnail: `${base}assets/gcp_cert.png`,
+    pdf: `${base}certificates/gen_ai_certificate.pdf`,
   },
   {
     title: "NPTEL",
     tech: "Internet of Things",
-    thumbnail: "/assets/nptel_cert.png",
-    pdf: "/certificates/nptel_certificate.pdf",
+    thumbnail: `${base}assets/nptel_cert.png`,
+    pdf: `${base}certificates/nptel_certificate.pdf`,
   },
   {
     title: "HACKTHON CERTIFICATE",
     tech: "HacXLerate",
-    thumbnail: "/assets/hackathon_cert.png",
-    pdf: "/certificates/hackathon_certificate.pdf",
+    thumbnail: `${base}assets/hackathon_cert.png`,
+    pdf: `${base}certificates/hackathon_certificate.pdf`,
   },
   {
     title: "WEB DEVELOPMENT FOR BEGINNERS",
     tech: "Simplilearn",
-    thumbnail: "/assets/web_dev_cert.png",
-    pdf: "/certificates/web_development_for_beginners.pdf",
+    thumbnail: `${base}assets/web_dev_cert.png`,
+    pdf: `${base}certificates/web_development_for_beginners.pdf`,
   },
   {
     title: "INTRODUCTION TO FRONTEND DEVELOPMENT",
     tech: "Simplilearn",
-    thumbnail: "/assets/frontend_dev_cert.png",
-    pdf: "/certificates/introduction_to_frontend_development.pdf",
+    thumbnail: `${base}assets/frontend_dev_cert.png`,
+    pdf: `${base}certificates/introduction_to_frontend_development.pdf`,
   },
 ];
 
 const internships = [
   {
-    title: "Intern cdertificate ",
+    title: "Intern Certificate",
     tech: "Java Full Stack",
-    thumbnail: "/assets/datavalley_cert.png",
-    pdf: "/certificates/datavalley.pdf",
+    thumbnail: `${base}assets/datavalley_cert.png`,
+    pdf: `${base}certificates/datavalley.pdf`,
   },
 ];
 
@@ -90,14 +97,14 @@ const education = [
   {
     title: "10th (SSC)",
     tech: "St. Joseph's High School",
-    thumbnail: "/assets/ssc_cert.jpg",
-    pdf: "/certificates/ssc_certificate.pdf",
+    thumbnail: `${base}assets/ssc_cert.jpg`,
+    pdf: `${base}certificates/ssc_certificate.pdf`,
   },
   {
     title: "INTERMEDIATE",
     tech: "Sri Chaitanya Junior College",
-    thumbnail: "/assets/intermediate_cert.jpg",
-    pdf: "/certificates/intermediate_certificate.pdf",
+    thumbnail: `${base}assets/intermediate_cert.jpg`,
+    pdf: `${base}certificates/intermediate_certificate.pdf`,
   },
 ];
 
@@ -124,7 +131,19 @@ const Spinner = () => (
   </svg>
 );
 
-function ProjectCard({ item, isLight }: { item: typeof projects[0]; isLight: boolean }) {
+function ProjectCard({ item, isLight }: { item: (typeof projects)[0] & { detailPath?: string }; isLight: boolean }) {
+  const thumbnailContent = (
+    <div className={`relative h-48 overflow-hidden ${isLight ? "bg-zinc-100" : "bg-white/5"} ${item.detailPath ? "cursor-pointer" : ""}`}>
+      <img
+        src={item.thumbnail}
+        alt={item.tech}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+      <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-300" />
+    </div>
+  );
+
   return (
     <div
       className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${
@@ -134,15 +153,13 @@ function ProjectCard({ item, isLight }: { item: typeof projects[0]; isLight: boo
       }`}
       style={{ backdropFilter: "blur(20px)" }}
     >
-      <div className={`relative h-48 overflow-hidden ${isLight ? "bg-zinc-100" : "bg-white/5"}`}>
-        <img
-          src={item.thumbnail}
-          alt={item.tech}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-300" />
-      </div>
+      {item.detailPath ? (
+        <Link to={item.detailPath} className="block">
+          {thumbnailContent}
+        </Link>
+      ) : (
+        thumbnailContent
+      )}
       <div className="p-5 flex items-center justify-between gap-2 overflow-hidden">
         <span
           className={`text-[10px] uppercase tracking-[0.2em] font-mono whitespace-nowrap truncate ${
