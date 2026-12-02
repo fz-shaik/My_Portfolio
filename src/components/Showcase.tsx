@@ -1,8 +1,10 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { FileText } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { useTheme } from "@/context/ThemeContext";
+import ResumeModal from "./ResumeModal";
 
 const techStack = [
   { name: "HTML5", icon: "https://cdn.simpleicons.org/html5/E34F26", color: "#E34F26" },
@@ -146,11 +148,10 @@ function ProjectCard({ item, isLight }: { item: (typeof projects)[0] & { detailP
 
   return (
     <div
-      className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${
-        isLight
-          ? "border-zinc-200 bg-white hover:border-zinc-300 shadow-md shadow-zinc-200/70 hover:shadow-xl"
-          : "border-white/15 bg-white/[0.06] hover:border-white/25 hover:shadow-2xl hover:shadow-white/10"
-      }`}
+      className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${isLight
+        ? "border-zinc-200 bg-white hover:border-zinc-300 shadow-md shadow-zinc-200/70 hover:shadow-xl"
+        : "border-white/15 bg-white/[0.06] hover:border-white/25 hover:shadow-2xl hover:shadow-white/10"
+        }`}
       style={{ backdropFilter: "blur(20px)" }}
     >
       {item.detailPath ? (
@@ -162,9 +163,8 @@ function ProjectCard({ item, isLight }: { item: (typeof projects)[0] & { detailP
       )}
       <div className="p-5 flex items-center justify-between gap-2 overflow-hidden">
         <span
-          className={`text-[10px] uppercase tracking-[0.2em] font-mono whitespace-nowrap truncate ${
-            isLight ? "text-zinc-600" : "text-white/40"
-          }`}
+          className={`text-[10px] uppercase tracking-[0.2em] font-mono whitespace-nowrap truncate ${isLight ? "text-zinc-600" : "text-white/40"
+            }`}
         >
           {item.tech}
         </span>
@@ -172,11 +172,10 @@ function ProjectCard({ item, isLight }: { item: (typeof projects)[0] & { detailP
           href={item.github}
           target="_blank"
           rel="noopener noreferrer"
-          className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${
-            isLight
-              ? "bg-zinc-100 border-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
-              : "bg-white/5 border-white/15 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/30"
-          }`}
+          className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${isLight
+            ? "bg-zinc-100 border-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
+            : "bg-white/5 border-white/15 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/30"
+            }`}
         >
           <GithubIcon />
         </a>
@@ -196,11 +195,10 @@ function CertCard({ item, isLight }: { item: typeof certificates[0]; isLight: bo
 
   return (
     <div
-      className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${
-        isLight
-          ? "border-zinc-200 bg-white hover:border-zinc-300 shadow-md shadow-zinc-200/70 hover:shadow-xl"
-          : "border-white/15 bg-white/[0.06] hover:border-white/25 hover:shadow-2xl hover:shadow-white/10"
-      }`}
+      className={`group relative rounded-2xl border overflow-hidden transition-all duration-500 hover:-translate-y-2 backdrop-blur-md ${isLight
+        ? "border-zinc-200 bg-white hover:border-zinc-300 shadow-md shadow-zinc-200/70 hover:shadow-xl"
+        : "border-white/15 bg-white/[0.06] hover:border-white/25 hover:shadow-2xl hover:shadow-white/10"
+        }`}
       style={{ backdropFilter: "blur(20px)" }}
     >
       <div className={`relative h-48 overflow-hidden ${isLight ? "bg-zinc-100" : "bg-white/5"}`}>
@@ -216,19 +214,17 @@ function CertCard({ item, isLight }: { item: typeof certificates[0]; isLight: bo
       </div>
       <div className="px-5 py-4 flex items-center justify-between">
         <span
-          className={`text-[10px] uppercase tracking-[0.25em] font-mono ${
-            isLight ? "text-zinc-600" : "text-white/40"
-          }`}
+          className={`text-[10px] uppercase tracking-[0.25em] font-mono ${isLight ? "text-zinc-600" : "text-white/40"
+            }`}
         >
           {item.tech}
         </span>
         <button
           onClick={handleOpen}
-          className={`flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${
-            isLight
-              ? "bg-zinc-100 border-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
-              : "bg-white/5 border-white/15 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/30"
-          }`}
+          className={`flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200 active:scale-95 ${isLight
+            ? "bg-zinc-100 border-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:border-zinc-900"
+            : "bg-white/5 border-white/15 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/30"
+            }`}
         >
           {downloading ? <Spinner /> : <ExternalLinkIcon />}
         </button>
@@ -382,23 +378,20 @@ function TechGrid({ isLight }: { isLight: boolean }) {
       {/* Decorative header */}
       <div className="flex items-center justify-center gap-4">
         <div
-          className={`h-px w-14 bg-gradient-to-r from-transparent ${
-            isLight ? "to-zinc-400" : "to-white/60"
-          }`}
+          className={`h-px w-14 bg-gradient-to-r from-transparent ${isLight ? "to-zinc-400" : "to-white/60"
+            }`}
         />
         <span
-          className={`text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap font-bold ${
-            isLight
-              ? "text-zinc-900"
-              : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
-          }`}
+          className={`text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap font-bold ${isLight
+            ? "text-zinc-900"
+            : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
+            }`}
         >
           STACK TECHNOLOGY
         </span>
         <div
-          className={`h-px w-14 bg-gradient-to-l from-transparent ${
-            isLight ? "to-zinc-400" : "to-white/60"
-          }`}
+          className={`h-px w-14 bg-gradient-to-l from-transparent ${isLight ? "to-zinc-400" : "to-white/60"
+            }`}
         />
       </div>
 
@@ -510,17 +503,17 @@ function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
       title: "CONCEPTS",
       icon: (
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
         </svg>
       ),
-      skills: ["Data Structures & Algorithms", "OOP"],
+      skills: ["Data Structures & Algorithms", "OOP", "DBMS"],
     },
     {
       index: "02",
       title: "FULLSTACK DEVELOPMENT",
       icon: (
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
         </svg>
       ),
       skills: ["Java", "HTML", "SpringBoot", "React.js", "Node.js", "Tailwind CSS"],
@@ -530,7 +523,7 @@ function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
       title: "DATABASES & TOOLS",
       icon: (
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
         </svg>
       ),
       skills: ["MySQL", "MongoDB", "REST APIs", "Git & GitHub"],
@@ -542,23 +535,20 @@ function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
       {/* Section eyebrow label */}
       <div className="flex items-center justify-start gap-4 mb-8">
         <div
-          className={`h-px w-14 bg-gradient-to-r from-transparent ${
-            isLight ? "to-zinc-400" : "to-white/60"
-          }`}
+          className={`h-px w-14 bg-gradient-to-r from-transparent ${isLight ? "to-zinc-400" : "to-white/60"
+            }`}
         />
         <span
-          className={`text-[18px] font-mono uppercase tracking-[0.5em] font-bold whitespace-nowrap ${
-            isLight
-              ? "text-zinc-900"
-              : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
-          }`}
+          className={`text-[18px] font-mono uppercase tracking-[0.5em] font-bold whitespace-nowrap ${isLight
+            ? "text-zinc-900"
+            : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
+            }`}
         >
           Skills &amp; Knowledge
         </span>
         <div
-          className={`h-px w-14 bg-gradient-to-l from-transparent ${
-            isLight ? "to-zinc-400" : "to-white/60"
-          }`}
+          className={`h-px w-14 bg-gradient-to-l from-transparent ${isLight ? "to-zinc-400" : "to-white/60"
+            }`}
         />
       </div>
 
@@ -584,9 +574,8 @@ function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
                 {cat.icon}
               </span>
               <span
-                className={`text-[11px] font-mono uppercase tracking-[0.28em] font-bold ${
-                  isLight ? "text-zinc-900" : "text-white/85"
-                }`}
+                className={`text-[11px] font-mono uppercase tracking-[0.28em] font-bold ${isLight ? "text-zinc-900" : "text-white/85"
+                  }`}
               >
                 {cat.title}
               </span>
@@ -594,9 +583,8 @@ function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
 
             {/* Thin separator */}
             <div
-              className={`w-full h-px mb-5 ${
-                isLight ? "bg-zinc-200" : "bg-white/15"
-              }`}
+              className={`w-full h-px mb-5 ${isLight ? "bg-zinc-200" : "bg-white/15"
+                }`}
             />
 
             {/* Skill list */}
@@ -608,18 +596,16 @@ function SkillsAndKnowledgeSection({ isLight }: { isLight: boolean }) {
                 >
                   {/* Dot indicator */}
                   <span
-                    className={`flex-shrink-0 w-[3px] h-[3px] rounded-full transition-all duration-300 group-hover/skill:scale-125 ${
-                      isLight
-                        ? "bg-zinc-400 group-hover/skill:bg-zinc-900"
-                        : "bg-white/40 group-hover/skill:bg-white"
-                    }`}
+                    className={`flex-shrink-0 w-[3px] h-[3px] rounded-full transition-all duration-300 group-hover/skill:scale-125 ${isLight
+                      ? "bg-zinc-400 group-hover/skill:bg-zinc-900"
+                      : "bg-white/40 group-hover/skill:bg-white"
+                      }`}
                   />
                   <span
-                    className={`text-sm font-normal tracking-wide transition-colors duration-300 ${
-                      isLight
-                        ? "text-zinc-700 group-hover/skill:text-zinc-950"
-                        : "text-white/80 group-hover/skill:text-white"
-                    }`}
+                    className={`text-sm font-normal tracking-wide transition-colors duration-300 ${isLight
+                      ? "text-zinc-700 group-hover/skill:text-zinc-950"
+                      : "text-white/80 group-hover/skill:text-white"
+                      }`}
                   >
                     {skill}
                   </span>
@@ -646,6 +632,7 @@ const tabs: { id: TabId; label: string }[] = [
 export default function ShowcaseSection() {
   const { isLight } = useTheme();
   const [active, setActive] = useState<TabId>("projects");
+  const [showResume, setShowResume] = useState(false);
   const [animKey, setAnimKey] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
@@ -677,16 +664,15 @@ export default function ShowcaseSection() {
     active === "projects"
       ? "8px"
       : active === "certificates"
-      ? "calc(25% + 4px)"
-      : active === "internships"
-      ? "calc(50% + 0px)"
-      : "calc(75% - 4px)";
+        ? "calc(25% + 4px)"
+        : active === "internships"
+          ? "calc(50% + 0px)"
+          : "calc(75% - 4px)";
 
   return (
     <section
-      className={`relative w-full min-h-[85vh] md:min-h-screen overflow-hidden px-4 sm:px-8 md:px-16 lg:px-24 py-0 md:py-12 -mt-16 sm:mt-0 md:mt-12 transition-colors duration-500 ${
-        isLight ? "bg-white text-zinc-900" : "bg-black text-white"
-      }`}
+      className={`relative w-full min-h-[85vh] md:min-h-screen overflow-hidden px-4 sm:px-8 md:px-16 lg:px-24 py-0 md:py-12 -mt-16 sm:mt-0 md:mt-12 transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+        }`}
     >
       <div className="relative z-10 flex flex-col items-center max-w-6xl mx-auto">
         {/* Skills & Tech Stack Section (Skills & Knowledge + STACK TECHNOLOGY) */}
@@ -710,24 +696,21 @@ export default function ShowcaseSection() {
           <div className="relative overflow-hidden">
             <div className={`w-10 h-px ${isLight ? "bg-zinc-300" : "bg-white/20"}`} />
             <div
-              className={`absolute inset-0 bg-gradient-to-r from-transparent to-transparent animate-[lineMove_2s_linear_infinite] ${
-                isLight ? "via-zinc-700" : "via-white/80"
-              }`}
+              className={`absolute inset-0 bg-gradient-to-r from-transparent to-transparent animate-[lineMove_2s_linear_infinite] ${isLight ? "via-zinc-700" : "via-white/80"
+                }`}
             />
           </div>
           <span
-            className={`text-[10px] uppercase tracking-[0.45em] font-mono ${
-              isLight ? "text-zinc-500" : "text-white/35"
-            }`}
+            className={`text-[10px] uppercase tracking-[0.45em] font-mono ${isLight ? "text-zinc-500" : "text-white/35"
+              }`}
           >
             Showcase
           </span>
           <div className="relative overflow-hidden">
             <div className={`w-10 h-px ${isLight ? "bg-zinc-300" : "bg-white/20"}`} />
             <div
-              className={`absolute inset-0 bg-gradient-to-r from-transparent to-transparent animate-[lineMove_2s_linear_infinite] ${
-                isLight ? "via-zinc-700" : "via-white/80"
-              }`}
+              className={`absolute inset-0 bg-gradient-to-r from-transparent to-transparent animate-[lineMove_2s_linear_infinite] ${isLight ? "via-zinc-700" : "via-white/80"
+                }`}
             />
           </div>
         </div>
@@ -735,19 +718,17 @@ export default function ShowcaseSection() {
         {/* Heading */}
         <div className="relative overflow-hidden mb-12">
           <h1
-            className={`text-center font-black tracking-tight leading-none opacity-0 whitespace-nowrap animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards] ${
-              isLight
-                ? "text-zinc-900 drop-shadow-[0_0_20px_rgba(0,0,0,0.08)]"
-                : "text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]"
-            }`}
+            className={`text-center font-black tracking-tight leading-none opacity-0 whitespace-nowrap animate-[headingReveal_1s_cubic-bezier(0.22,1,0.36,1)_0.15s_forwards] ${isLight
+              ? "text-zinc-900 drop-shadow-[0_0_20px_rgba(0,0,0,0.08)]"
+              : "text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]"
+              }`}
             style={{ fontSize: "clamp(32px,6vw,80px)" }}
           >
             <span
-              className={`inline-block bg-gradient-to-b bg-clip-text text-transparent ${
-                isLight
-                  ? "from-zinc-950 via-zinc-800 to-zinc-500"
-                  : "from-white via-white to-white/45"
-              }`}
+              className={`inline-block bg-gradient-to-b bg-clip-text text-transparent ${isLight
+                ? "from-zinc-950 via-zinc-800 to-zinc-500"
+                : "from-white via-white to-white/45"
+                }`}
             >
               Certification Showcase
             </span>
@@ -756,19 +737,17 @@ export default function ShowcaseSection() {
 
         {/* Tab Switcher */}
         <div
-          className={`relative flex items-center p-1.5 rounded-full border mb-14 w-full max-w-md opacity-0 animate-[fadeSlideUp_0.6s_ease_0.3s_forwards] ${
-            isLight
-              ? "border-zinc-300 bg-zinc-100 shadow-lg shadow-zinc-200/70"
-              : "border-white/20 bg-white/[0.08] shadow-2xl shadow-black/40"
-          }`}
+          className={`relative flex items-center p-1.5 rounded-full border mb-14 w-full max-w-md opacity-0 animate-[fadeSlideUp_0.6s_ease_0.3s_forwards] ${isLight
+            ? "border-zinc-300 bg-zinc-100 shadow-lg shadow-zinc-200/70"
+            : "border-white/20 bg-white/[0.08] shadow-2xl shadow-black/40"
+            }`}
           style={{ backdropFilter: "blur(30px)" }}
         >
           <div
-            className={`absolute top-1.5 bottom-1.5 rounded-full border transition-[left] duration-300 ease-out ${
-              isLight
-                ? "bg-white border-zinc-300 shadow-md shadow-zinc-300/60"
-                : "bg-white/20 border-white/40 shadow-xl shadow-white/10"
-            }`}
+            className={`absolute top-1.5 bottom-1.5 rounded-full border transition-[left] duration-300 ease-out ${isLight
+              ? "bg-white border-zinc-300 shadow-md shadow-zinc-300/60"
+              : "bg-white/20 border-white/40 shadow-xl shadow-white/10"
+              }`}
             style={{
               width: "calc(25% - 4px)",
               left: activePillLeft,
@@ -863,28 +842,133 @@ export default function ShowcaseSection() {
 
         </div>
 
+        {/* ─── MY RESUME SECTION ──────────────────────────────────────── */}
+        <div className="w-full max-w-4xl mx-auto mt-16">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div
+              className={`h-px w-12 bg-gradient-to-r from-transparent ${isLight ? "to-zinc-400" : "to-white/50"
+                }`}
+            />
+            <span
+              className={`text-xs font-mono uppercase tracking-[0.3em] font-semibold ${isLight ? "text-zinc-600" : "text-[#36bcf7]"
+                }`}
+            >
+              My Resume
+            </span>
+            <div
+              className={`h-px w-12 bg-gradient-to-l from-transparent ${isLight ? "to-zinc-400" : "to-white/50"
+                }`}
+            />
+          </div>
+
+          <div className="relative py-4 flex flex-col md:flex-row-reverse items-center justify-center gap-8 md:gap-14">
+            {/* Small-resolution tilted miniature Resume Preview (Right Side) */}
+            <Link
+              to="/resume"
+              title="Click to open full resume"
+              className={`relative w-40 sm:w-44 h-52 sm:h-56 shrink-0 rounded-xl bg-white text-zinc-900 p-3 border border-zinc-300 overflow-hidden cursor-pointer rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 select-none text-[5.5px] leading-[1.35] font-serif block ${isLight
+                ? "shadow-[0_18px_40px_rgba(0,0,0,0.16)]"
+                : "shadow-[0_0_35px_rgba(54,188,247,0.28)]"
+                }`}
+            >
+              <div className="text-center border-b border-zinc-800 pb-1 mb-1.5">
+                <div className="font-bold text-[7px] tracking-wider uppercase font-sans">
+                  SHAIK MOHAMMED FAYAZ
+                </div>
+                <div className="text-[4.8px] text-zinc-600 font-sans">
+                  mfshaik03@gmail.com | +91 9182622928 | Hyderabad, India
+                </div>
+              </div>
+              <div className="font-bold text-[5.5px] uppercase border-b border-zinc-400 mb-0.5 font-sans">
+                Professional Summary
+              </div>
+              <p className="text-zinc-700 mb-1.5 line-clamp-3">
+                Driven Computer Science Engineering student with strong foundations in DSA and OOP. Proficient in Java, Spring Boot, React.js, MySQL, and REST APIs.
+              </p>
+              <div className="font-bold text-[5.5px] uppercase border-b border-zinc-400 mb-0.5 font-sans">
+                Skills
+              </div>
+              <p className="text-zinc-700 mb-1.5">
+                Java, C, React.js, Spring Boot, MySQL, MongoDB, Git, Vercel
+              </p>
+              <div className="font-bold text-[5.5px] uppercase border-b border-zinc-400 mb-0.5 font-sans">
+                Experience
+              </div>
+              <p className="font-bold text-zinc-800">Java Full Stack Intern — Datavalley</p>
+              <p className="text-zinc-600 mb-1.5">May 2026 – July 2026</p>
+              <div className="font-bold text-[5.5px] uppercase border-b border-zinc-400 mb-0.5 font-sans">
+                Projects
+              </div>
+              <p className="text-zinc-700">Vahaan Bazaar · Personal Portfolio · Kondaveedu App</p>
+              <div className="font-bold text-[5.5px] uppercase border-b border-zinc-400 mt-1.5 mb-0.5 font-sans">
+                Education
+              </div>
+              <p className="text-zinc-700">B.Tech CSE — NEC (CGPA 8.5) · 2027</p>
+            </Link>
+
+            {/* Info & Action Buttons */}
+            <div className="text-center md:text-left">
+              <h3
+                className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${isLight ? "text-zinc-900" : "text-white"
+                  }`}
+              >
+                My Resume
+              </h3>
+              <p
+                className={`text-xs sm:text-sm mt-2 mb-6 max-w-md mx-auto md:mx-0 leading-relaxed ${isLight ? "text-zinc-600" : "text-white/65"
+                  }`}
+              >
+                View my professional profile, technical expertise, and hands-on projects as I pursue opportunities in Java Full Stack Development.
+              </p>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <Link
+                  to="/resume"
+                  className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs uppercase font-bold tracking-wider transition-all duration-200 cursor-pointer active:scale-95 shadow-md ${isLight
+                    ? "bg-zinc-900 text-white hover:bg-zinc-800"
+                    : "bg-[#36bcf7] text-black hover:bg-white"
+                    }`}
+                >
+                  <FileText className="w-4 h-4" />
+                  Open
+                </Link>
+                <a
+                  href="https://fz-shaik.github.io/Resume/mfshaik_resume.pdf"
+                  download="Shaik_Mohammed_Fayaz_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full border text-xs uppercase font-bold tracking-wider transition-all duration-200 cursor-pointer active:scale-95 ${isLight
+                    ? "border-zinc-300 text-zinc-900 hover:bg-zinc-200"
+                    : "border-white/25 text-white hover:bg-white/10"
+                    }`}
+                >
+                  Download
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ResumeModal isOpen={showResume} onClose={() => setShowResume(false)} />
+
         {/* ─── TOOLS USED — Scrolling Marquee ─────────────────────────── */}
         <div className="w-full mt-16 md:mt-24">
           {/* Section label */}
           <div className="flex items-center justify-center gap-4 mb-8">
             <div
-              className={`h-px w-14 bg-gradient-to-r from-transparent ${
-                isLight ? "to-zinc-400" : "to-white/60"
-              }`}
+              className={`h-px w-14 bg-gradient-to-r from-transparent ${isLight ? "to-zinc-400" : "to-white/60"
+                }`}
             />
             <span
-              className={`text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap font-bold ${
-                isLight
-                  ? "text-zinc-900"
-                  : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
-              }`}
+              className={`text-[18px] uppercase tracking-[0.5em] font-mono whitespace-nowrap font-bold ${isLight
+                ? "text-zinc-900"
+                : "text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.6)]"
+                }`}
             >
               Tools Used
             </span>
             <div
-              className={`h-px w-14 bg-gradient-to-l from-transparent ${
-                isLight ? "to-zinc-400" : "to-white/60"
-              }`}
+              className={`h-px w-14 bg-gradient-to-l from-transparent ${isLight ? "to-zinc-400" : "to-white/60"
+                }`}
             />
           </div>
 
@@ -892,14 +976,12 @@ export default function ShowcaseSection() {
           <div className="relative w-full overflow-hidden py-4">
             {/* Fade edges */}
             <div
-              className={`absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r to-transparent pointer-events-none ${
-                isLight ? "from-white" : "from-black"
-              }`}
+              className={`absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r to-transparent pointer-events-none ${isLight ? "from-white" : "from-black"
+                }`}
             />
             <div
-              className={`absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l to-transparent pointer-events-none ${
-                isLight ? "from-white" : "from-black"
-              }`}
+              className={`absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l to-transparent pointer-events-none ${isLight ? "from-white" : "from-black"
+                }`}
             />
 
             {/* Scrolling track */}
@@ -908,11 +990,10 @@ export default function ShowcaseSection() {
                 <div key={setIdx} className="flex items-center gap-12">
                   {/* IntelliJ */}
                   <div
-                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
-                      isLight
-                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
-                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
-                    }`}
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${isLight
+                      ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                      : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                      }`}
                   >
                     <img
                       src="https://cdn.simpleicons.org/intellijidea/000000/FFFFFF"
@@ -920,11 +1001,10 @@ export default function ShowcaseSection() {
                       className="w-6 h-6 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
                     <span
-                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
-                        isLight
-                          ? "text-zinc-700 group-hover:text-zinc-950"
-                          : "text-white/70 group-hover:text-white"
-                      }`}
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${isLight
+                        ? "text-zinc-700 group-hover:text-zinc-950"
+                        : "text-white/70 group-hover:text-white"
+                        }`}
                     >
                       Intellij
                     </span>
@@ -932,11 +1012,10 @@ export default function ShowcaseSection() {
 
                   {/* VS Code */}
                   <div
-                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
-                      isLight
-                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
-                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
-                    }`}
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${isLight
+                      ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                      : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                      }`}
                   >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
@@ -944,11 +1023,10 @@ export default function ShowcaseSection() {
                       className="w-6 h-6 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
                     <span
-                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
-                        isLight
-                          ? "text-zinc-700 group-hover:text-zinc-950"
-                          : "text-white/70 group-hover:text-white"
-                      }`}
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${isLight
+                        ? "text-zinc-700 group-hover:text-zinc-950"
+                        : "text-white/70 group-hover:text-white"
+                        }`}
                     >
                       VS Code
                     </span>
@@ -956,11 +1034,10 @@ export default function ShowcaseSection() {
 
                   {/* Eclipse 3D */}
                   <div
-                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
-                      isLight
-                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
-                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
-                    }`}
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${isLight
+                      ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                      : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                      }`}
                   >
                     <img
                       src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg"
@@ -968,11 +1045,10 @@ export default function ShowcaseSection() {
                       className="w-6 h-6 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
                     <span
-                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
-                        isLight
-                          ? "text-zinc-700 group-hover:text-zinc-950"
-                          : "text-white/70 group-hover:text-white"
-                      }`}
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${isLight
+                        ? "text-zinc-700 group-hover:text-zinc-950"
+                        : "text-white/70 group-hover:text-white"
+                        }`}
                     >
                       Eclipse 3D
                     </span>
@@ -980,11 +1056,10 @@ export default function ShowcaseSection() {
 
                   {/* Antigravity — rainbow A arch */}
                   <div
-                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
-                      isLight
-                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
-                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
-                    }`}
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${isLight
+                      ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                      : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                      }`}
                   >
                     <svg
                       className="w-6 h-6 group-hover:scale-110 transition-transform duration-300"
@@ -1018,11 +1093,10 @@ export default function ShowcaseSection() {
                       />
                     </svg>
                     <span
-                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
-                        isLight
-                          ? "text-zinc-700 group-hover:text-zinc-950"
-                          : "text-white/70 group-hover:text-white"
-                      }`}
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${isLight
+                        ? "text-zinc-700 group-hover:text-zinc-950"
+                        : "text-white/70 group-hover:text-white"
+                        }`}
                     >
                       Antigravity
                     </span>
@@ -1030,11 +1104,10 @@ export default function ShowcaseSection() {
 
                   {/* Qoder — official lobe-icons SVG */}
                   <div
-                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${
-                      isLight
-                        ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
-                        : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
-                    }`}
+                    className={`group flex items-center gap-3 px-5 py-3 rounded-2xl border transition-all duration-300 cursor-default ${isLight
+                      ? "bg-zinc-100 border-zinc-200 hover:bg-zinc-200/80"
+                      : "bg-white/[0.03] border-white/5 hover:bg-white/[0.08]"
+                      }`}
                   >
                     <svg
                       className="w-6 h-6 group-hover:scale-110 transition-transform duration-300"
@@ -1055,11 +1128,10 @@ export default function ShowcaseSection() {
                       />
                     </svg>
                     <span
-                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${
-                        isLight
-                          ? "text-zinc-700 group-hover:text-zinc-950"
-                          : "text-white/70 group-hover:text-white"
-                      }`}
+                      className={`text-xs font-mono uppercase tracking-[0.2em] transition-colors duration-300 ${isLight
+                        ? "text-zinc-700 group-hover:text-zinc-950"
+                        : "text-white/70 group-hover:text-white"
+                        }`}
                     >
                       Qoder
                     </span>

@@ -219,7 +219,15 @@ export default function ThemeLamp() {
         </motion.div>
 
         {/* Hanging elastic pull cord + knob */}
-        <div className="absolute top-[20px] left-1/2 -translate-x-1/2 z-10 flex flex-col items-center px-3 pb-3">
+        <motion.div
+          animate={isDragging ? { y: 0 } : { y: [0, 4, 0] }}
+          transition={
+            isDragging
+              ? { duration: 0.15 }
+              : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
+          }
+          className="absolute top-[20px] left-1/2 -translate-x-1/2 z-10 flex flex-col items-center px-3 pb-3"
+        >
           <motion.div
             style={{ height: cordHeight }}
             className={`w-[1.5px] rounded-full transition-colors duration-200 ${
@@ -243,7 +251,7 @@ export default function ThemeLamp() {
                     : "bg-zinc-200 border-white/80 shadow-[0_0_8px_rgba(255,255,255,0.35)] group-hover:scale-110"
             }`}
           />
-        </div>
+        </motion.div>
       </div>
 
       {/* Subtle desktop tooltip on hover when not dragging */}

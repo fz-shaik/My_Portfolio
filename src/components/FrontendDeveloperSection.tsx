@@ -210,22 +210,6 @@ export default function FrontendDeveloperSection() {
           >
             About Me
           </motion.button>
-
-          {/* Resume Button */}
-          <motion.button
-            initial={{ opacity: 0, x: 80 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 1.1, delay: 1.5 }}
-            onClick={() => setShowResume(true)}
-            className={`inline-flex items-center gap-2 border px-6 py-3 text-xs uppercase font-bold rounded-full transition cursor-pointer ${
-              isLight
-                ? "border-zinc-400 text-zinc-900 hover:bg-zinc-900 hover:text-white"
-                : "border-white/30 text-white hover:bg-white hover:text-black"
-            }`}
-          >
-            <FileText className="w-4 h-4" />
-            Resume
-          </motion.button>
         </div>
       </div>
 

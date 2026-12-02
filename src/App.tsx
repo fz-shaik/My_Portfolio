@@ -15,10 +15,27 @@ import { Routes, Route } from "react-router-dom";
 import About from "./pages/About";
 import VahaanBazaar from "./pages/VahaanBazaar";
 import ProjectDetail from "./pages/ProjectDetail";
+import Resume from "./pages/Resume";
 
 const BandCard = lazy(() => import("@/components/BandCard"));
 
-const logos = ["FAYAZ", "| SOFTWARE ", "ENGINEER |", "FULLSTACK", "DEVELOPER"];
+const logos = ["| SOFTWARE ENGINEER |", "| FULLSTACK DEVELOPER |", "| WEB DEVELOPER |"];
+
+const randomDots = Array.from({ length: 150 }, (_, i) => {
+  const s1 = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  const s2 = Math.sin(i * 93.9898 + 67.345) * 24634.6345;
+  const s3 = Math.sin(i * 45.164 + 12.989) * 18493.2931;
+  const x = (s1 - Math.floor(s1)) * 100;
+  const y = (s2 - Math.floor(s2)) * 100;
+  const r = s3 - Math.floor(s3);
+  return {
+    id: i,
+    left: `${x.toFixed(2)}%`,
+    top: `${y.toFixed(2)}%`,
+    size: r > 0.75 ? 3 : r > 0.4 ? 2 : 1.5,
+    opacity: 0.25 + r * 0.55,
+  };
+});
 
 export default function App() {
   const { isLight } = useTheme();
@@ -78,9 +95,30 @@ export default function App() {
     <Routes>
       <Route path="/" element={
         <div
-          className={`min-h-screen overflow-x-clip transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+          className={`relative min-h-screen overflow-x-clip transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
             }`}
         >
+          {/* Randomly arranged stars / dots background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
+          >
+            {randomDots.map((dot) => (
+              <span
+                key={dot.id}
+                className={`absolute rounded-full transition-colors duration-500 ${
+                  isLight ? "bg-black" : "bg-white"
+                }`}
+                style={{
+                  left: dot.left,
+                  top: dot.top,
+                  width: `${dot.size}px`,
+                  height: `${dot.size}px`,
+                  opacity: dot.opacity,
+                }}
+              />
+            ))}
+          </div>
           <AnimatePresence>{showWelcome && <WelcomeScreen />}</AnimatePresence>
 
           <nav
@@ -89,15 +127,7 @@ export default function App() {
                 : "bg-black/80 border-white/10"
               }`}
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <span
-                className={`text-[10px] md:text-xs tracking-[0.18em] sm:tracking-[0.3em] uppercase font-medium truncate transition-colors duration-500 ${isLight ? "text-zinc-700" : "text-white/70"
-                  }`}
-              >
-                SHAIK MOHAMMED FAYAZ
-                <span className="hidden sm:inline"> · SOFTWARE ENGINEER</span>
-              </span>
-            </div>
+            <div className="flex items-center gap-3 min-w-0" />
             <ul
               className={`hidden md:flex items-center gap-10 text-xs tracking-widest uppercase transition-colors duration-500 ${isLight ? "text-zinc-600" : "text-white/70"
                 }`}
@@ -338,34 +368,20 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Social Links Stack — 3 lines stacked vertically with labels */}
-              <div className="flex flex-col gap-2.5 mt-5 pointer-events-auto">
+              {/* Social Links — Horizontal Glass Pill Cards */}
+              <div className="flex flex-wrap items-center gap-3 mt-6 pointer-events-auto">
                 <a
                   href="https://github.com/fz-shaik"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className={`inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-wider group transition-all duration-300 w-fit ${isLight
-                      ? "text-zinc-700 hover:text-zinc-950"
-                      : "text-white/80 hover:text-white"
+                  className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border backdrop-blur-md text-xs sm:text-sm font-mono font-semibold tracking-wider transition-all duration-300 hover:-translate-y-0.5 ${isLight
+                      ? "bg-zinc-100/90 border-zinc-300 text-zinc-900 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 shadow-sm"
+                      : "bg-white/[0.06] border-white/15 text-white/90 hover:bg-white/15 hover:border-white/40 hover:text-white shadow-[0_0_15px_rgba(255,255,255,0.05)]"
                     }`}
                 >
-                  <span
-                    className={`flex items-center justify-center w-9 h-9 rounded-full border group-hover:scale-105 transition-all duration-300 ${isLight
-                        ? "bg-zinc-100 border-zinc-300 group-hover:bg-zinc-200 group-hover:border-zinc-400"
-                        : "bg-white/5 border-white/15 group-hover:bg-white/15 group-hover:border-white/30"
-                      }`}
-                  >
-                    <FaGithub size={18} />
-                  </span>
-                  <span
-                    className={`font-semibold group-hover:translate-x-0.5 transition-all duration-300 ${isLight
-                        ? "text-zinc-900 group-hover:text-black"
-                        : "text-white/90 group-hover:text-white"
-                      }`}
-                  >
-                    GitHub
-                  </span>
+                  <FaGithub size={16} />
+                  <span>GitHub</span>
                 </a>
 
                 <a
@@ -373,14 +389,10 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-wider text-[#0A66C2]/90 hover:text-[#0A66C2] group transition-all duration-300 w-fit"
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-[#0A66C2]/40 bg-[#0A66C2]/10 backdrop-blur-md text-xs sm:text-sm font-mono font-semibold tracking-wider text-[#3898ff] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] transition-all duration-300 hover:-translate-y-0.5 shadow-[0_0_15px_rgba(10,102,194,0.15)]"
                 >
-                  <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[#0A66C2]/10 border border-[#0A66C2]/30 group-hover:bg-[#0A66C2]/20 group-hover:border-[#0A66C2]/50 group-hover:scale-105 transition-all duration-300">
-                    <FaLinkedin size={18} />
-                  </span>
-                  <span className="font-semibold text-[#0A66C2] group-hover:translate-x-0.5 transition-all duration-300">
-                    LinkedIn
-                  </span>
+                  <FaLinkedin size={16} />
+                  <span>LinkedIn</span>
                 </a>
 
                 <a
@@ -388,17 +400,13 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LeetCode"
-                  className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-wider text-[#d97706] hover:text-[#FFA116] group transition-all duration-300 w-fit"
+                  className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-[#FFA116]/40 bg-[#FFA116]/10 backdrop-blur-md text-xs sm:text-sm font-mono font-semibold tracking-wider transition-all duration-300 hover:-translate-y-0.5 shadow-[0_0_15px_rgba(255,161,22,0.15)] ${isLight
+                      ? "text-[#d97706] hover:bg-[#FFA116] hover:text-black hover:border-[#FFA116]"
+                      : "text-[#FFA116] hover:bg-[#FFA116] hover:text-black hover:border-[#FFA116]"
+                    }`}
                 >
-                  <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[#FFA116]/10 border border-[#FFA116]/30 group-hover:bg-[#FFA116]/20 group-hover:border-[#FFA116]/50 group-hover:scale-105 transition-all duration-300">
-                    <SiLeetcode size={16} />
-                  </span>
-                  <span
-                    className={`font-semibold group-hover:translate-x-0.5 transition-all duration-300 ${isLight ? "text-[#d97706]" : "text-[#FFA116]"
-                      }`}
-                  >
-                    LeetCode
-                  </span>
+                  <SiLeetcode size={16} />
+                  <span>LeetCode</span>
                 </a>
               </div>
 
@@ -458,6 +466,7 @@ export default function App() {
       <Route path="/about" element={<About />} />
       <Route path="/project/vahaan-bazaar" element={<VahaanBazaar />} />
       <Route path="/project/:slug" element={<ProjectDetail />} />
+      <Route path="/resume" element={<Resume />} />
     </Routes>
 
   );
