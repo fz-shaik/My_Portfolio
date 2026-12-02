@@ -73,8 +73,9 @@ export default function BandCard() {
           gl={{
             alpha: true,
             antialias: true,
+            powerPreference: "high-performance",
           }}
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
           camera={{
             position: isMobile
               ? [0, 0, 15]

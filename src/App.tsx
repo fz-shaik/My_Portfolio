@@ -78,7 +78,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={
         <div
-          className={`min-h-screen overflow-x-hidden transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
+          className={`min-h-screen overflow-x-clip transition-colors duration-500 ${isLight ? "bg-white text-zinc-900" : "bg-black text-white"
             }`}
         >
           <AnimatePresence>{showWelcome && <WelcomeScreen />}</AnimatePresence>

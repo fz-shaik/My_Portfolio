@@ -145,6 +145,7 @@
     color: #ffffff;
     overscroll-behavior-y: none;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   html.light {
